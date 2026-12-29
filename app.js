@@ -6,26 +6,25 @@ const PLATFORM_LABELS = {
   linux: 'Linux',
 };
 
-// Curated cover illustrations for featured public repositories
+// Cover art for current public GitHub repositories
 const REPO_ART = {
-  visionmodelreplacer: { img: 'assets/showcase-vision.jpg', cat: 'Python · AI Vision' },
-  flagvault: { img: 'assets/showcase-vault.jpg', cat: 'Security · VM Range' },
-  'flagvault-machines': { img: 'assets/showcase-tools.jpg', cat: 'Security · Releases' },
-  'veridian-wasteline-ctf': { img: 'assets/showcase-vault.jpg', cat: 'CTF · VirtualBox Lab' },
-  'kerala-resorts-data': { img: 'assets/showcase-kerala.jpg', cat: 'Dataset · 7,813 Resorts' },
-  'kerala-resorts-scraper': { img: 'assets/showcase-kerala.jpg', cat: 'Python · Scraper' },
-  filesync: { img: 'assets/showcase-filesync.jpg', cat: 'Python · File Sync' },
-  v4: { img: 'assets/showcase-mobile.jpg', cat: 'Python · Project' },
+  visionmodelreplacer: { img: 'assets/showcase-vision.jpg', tag: 'AI Vision' },
+  'flagvault-machines': { img: 'assets/showcase-tools.jpg', tag: 'OVA Releases' },
+  'veridian-wasteline-ctf': { img: 'assets/showcase-vault.jpg', tag: 'CTF Lab' },
+  filesync: { img: 'assets/showcase-filesync.jpg', tag: 'File Sync' },
 };
 
 const state = {
   apps: [],
   repos: [],
-  filter: 'all',
-  query: '',
+  platform: 'all',
+  appQuery: '',
+  repoQuery: '',
   detectedOS: detectOS(),
   releaseCache: new Map(),
   deckIndex: 0,
+  lenis: null,
+  scrollVelocity: 0,
 };
 
 function detectOS() {
@@ -50,10 +49,7 @@ function formatBytes(bytes) {
   const units = ['B', 'KB', 'MB', 'GB'];
   let n = bytes;
   let i = 0;
-  while (n >= 1024 && i < units.length - 1) {
-    n /= 1024;
-    i++;
-  }
+  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
   return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
@@ -74,83 +70,45 @@ function resolveDownloadUrl(app, dl) {
   return `https://github.com/${repo}/releases/download/${encodeURIComponent(app.tag)}/${encodeURIComponent(dl.file)}`;
 }
 
-function buildItems() {
-  const appItems = state.apps.map((app) => {
-    const platforms = [...new Set((app.downloads || []).map((d) => d.platform))];
-    return {
-      kind: 'app',
-      id: `app:${app.slug}`,
-      slug: app.slug,
-      name: app.name,
-      cat: `${platforms.map((p) => PLATFORM_LABELS[p] || p).join(' · ') || 'App'}${app.version ? ` · ${app.version}` : ''}`,
-      desc: app.description || app.summary || '',
-      platforms,
-      img: app.cover || app.icon || 'assets/showcase-mobile.jpg',
-      badge: app.version ? `APK · ${app.version}` : 'APK',
-      raw: app,
-    };
+/* =========================
+   DEDICATED APPS GRID
+   ========================= */
+function renderApps() {
+  const grid = document.getElementById('apps-grid');
+  document.getElementById('apps-count').textContent = String(state.apps.length).padStart(2, '0');
+  const q = state.appQuery.trim().toLowerCase();
+
+  const filtered = state.apps.filter((app) => {
+    const platforms = (app.downloads || []).map((d) => d.platform);
+    const matchPlatform = state.platform === 'all' || platforms.includes(state.platform);
+    const hay = `${app.name} ${app.category || ''} ${app.summary || ''} ${app.description || ''}`.toLowerCase();
+    return matchPlatform && (!q || hay.includes(q));
   });
 
-  const tones = ['tone-black', 'tone-orange', 'tone-cream'];
-  const repoItems = state.repos.map((repo, idx) => {
-    const art = REPO_ART[repo.name];
-    return {
-      kind: 'repo',
-      id: `repo:${repo.name}`,
-      name: repo.name,
-      cat: art?.cat || repo.language || 'Open Source',
-      desc: repo.description || 'Public GitHub repository by Nabeel Musthafa.',
-      platforms: ['repo'],
-      img: art?.img || null,
-      tone: tones[idx % tones.length],
-      idx: String(idx + 1).padStart(2, '0'),
-      badge: repo.language || 'REPO',
-      url: repo.html_url,
-      raw: repo,
-    };
-  });
-
-  return [...appItems, ...repoItems];
-}
-
-function renderGrid() {
-  const grid = document.getElementById('projects-grid');
-  const q = state.query.trim().toLowerCase();
-  const items = buildItems().filter((item) => {
-    const matchFilter =
-      state.filter === 'all' ||
-      (state.filter === 'repo' ? item.kind === 'repo' : item.platforms.includes(state.filter));
-    const hay = `${item.name} ${item.cat} ${item.desc}`.toLowerCase();
-    return matchFilter && (!q || hay.includes(q));
-  });
-
-  if (items.length === 0) {
-    const msg =
-      state.filter !== 'all' && state.filter !== 'repo' && state.apps.length === 0
-        ? `First ${PLATFORM_LABELS[state.filter] || state.filter} builds coming soon.`
-        : 'No matching apps or repos.';
-    grid.innerHTML = `<div class="projects-empty">${escapeHtml(msg)}</div>`;
+  if (filtered.length === 0) {
+    const label = state.platform === 'all' ? 'apps' : `${PLATFORM_LABELS[state.platform] || state.platform} apps`;
+    grid.innerHTML = `<div class="projects-empty">First ${escapeHtml(label)} coming soon.</div>`;
     return;
   }
 
-  grid.innerHTML = items
-    .map((item) => {
-      const cover = item.img
-        ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
-        : `<div class="project-fallback-cover ${item.tone}"><span class="fallback-idx">${item.idx}</span><span class="fallback-name">${escapeHtml(item.name)}</span></div>`;
-      const iconCls = item.kind === 'app' ? 'project-icon is-app' : 'project-icon';
+  grid.innerHTML = filtered
+    .map((app) => {
+      const platforms = [...new Set((app.downloads || []).map((d) => d.platform))];
+      const cat = [platforms.map((p) => PLATFORM_LABELS[p] || p).join(' · '), app.category].filter(Boolean).join(' · ');
+      const badge = app.version ? `APK · ${app.version}` : 'APP';
       return `
-        <article class="project-card" data-item-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(item.name)}">
+        <article class="project-card" data-app-slug="${escapeHtml(app.slug)}" tabindex="0" role="button" aria-label="Download ${escapeHtml(app.name)}">
           <div class="project-art">
-            ${cover}
-            <span class="project-badge-top">${escapeHtml(item.badge)}</span>
+            <img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)} cover" loading="lazy" />
+            <span class="project-badge-top">${escapeHtml(badge)}</span>
           </div>
           <div class="project-detail">
             <div class="project-meta-left">
-              <div class="${iconCls}" aria-hidden="true">${escapeHtml(initials(item.name))}</div>
+              <div class="project-icon" aria-hidden="true">${escapeHtml(initials(app.name))}</div>
               <div style="min-width:0">
-                <h3 class="project-name">${escapeHtml(item.name)}</h3>
-                <p class="project-cat">${escapeHtml(item.cat)}</p>
+                <h3 class="project-name">${escapeHtml(app.name)}</h3>
+                <p class="project-cat">${escapeHtml(cat)}</p>
+                <p class="project-summary">${escapeHtml(app.summary || '')}</p>
               </div>
             </div>
             <div class="project-arrow" aria-hidden="true">
@@ -163,8 +121,70 @@ function renderGrid() {
       `;
     })
     .join('');
+
+  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+    window.gsap.from('#apps-grid .project-card', {
+      y: 34,
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.65,
+      stagger: 0.08,
+      ease: 'back.out(1.6)',
+      clearProps: 'transform,opacity',
+    });
+  }
 }
 
+/* =========================
+   DEDICATED REPOS GRID
+   ========================= */
+function renderRepos() {
+  const grid = document.getElementById('repos-grid');
+  document.getElementById('repos-count').textContent = String(state.repos.length).padStart(2, '0');
+  const q = state.repoQuery.trim().toLowerCase();
+
+  const filtered = state.repos.filter((repo) => {
+    if (!q) return true;
+    const hay = `${repo.name} ${repo.description || ''} ${repo.language || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="projects-empty">No matching repositories.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((repo) => {
+      const art = REPO_ART[repo.name];
+      const thumb = art?.img
+        ? `<img src="${escapeHtml(art.img)}" alt="${escapeHtml(repo.name)}" loading="lazy" />`
+        : escapeHtml(initials(repo.name));
+      const updated = new Date(repo.pushed_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+      const tags = [repo.language || art?.tag || 'Repo', `Updated ${updated}`];
+      if (repo.stargazers_count > 0) tags.push(`★ ${repo.stargazers_count}`);
+      return `
+        <a class="repo-card" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener">
+          <div class="repo-thumb">${thumb}</div>
+          <div class="repo-info">
+            <h3 class="repo-name">${escapeHtml(repo.name)}</h3>
+            <p class="repo-desc">${escapeHtml(repo.description || 'Public GitHub repository by Nabeel Musthafa.')}</p>
+            <div class="repo-tags">${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('<span>·</span>')}</div>
+          </div>
+          <div class="project-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12L12 4M6 4h6v6" />
+            </svg>
+          </div>
+        </a>
+      `;
+    })
+    .join('');
+}
+
+/* =========================
+   APP DOWNLOAD MODAL
+   ========================= */
 async function fetchReleaseMeta(repo, tag) {
   const key = `${repo}@${tag}`;
   if (state.releaseCache.has(key)) return state.releaseCache.get(key);
@@ -174,11 +194,7 @@ async function fetchReleaseMeta(repo, tag) {
     const data = await res.json();
     const map = new Map();
     for (const asset of data.assets || []) {
-      map.set(asset.name, {
-        size: asset.size,
-        downloads: asset.download_count,
-        url: asset.browser_download_url,
-      });
+      map.set(asset.name, { size: asset.size, downloads: asset.download_count, url: asset.browser_download_url });
     }
     state.releaseCache.set(key, map);
     return map;
@@ -240,47 +256,112 @@ async function openAppModal(app) {
   }
 }
 
-/* Interactive Card Deck */
+/* =========================
+   VELOCITY-REACTIVE SHOWCASE MARQUEE
+   ========================= */
+function initShowcaseMarquee() {
+  const track = document.getElementById('showcase-track');
+  if (!track) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Duplicate slides once for seamless infinite loop
+  track.innerHTML += track.innerHTML;
+  let x = 0;
+  let paused = false;
+  track.addEventListener('mouseenter', () => { paused = true; });
+  track.addEventListener('mouseleave', () => { paused = false; });
+
+  function tick() {
+    const half = track.scrollWidth / 2;
+    const baseSpeed = paused ? 0.2 : 0.75;
+    const boost = Math.max(-6, Math.min(6, state.scrollVelocity * 0.14));
+    x -= baseSpeed + boost;
+    if (x <= -half) x += half;
+    if (x > 0) x -= half;
+    track.style.transform = `translate3d(${x}px, 0, 0)`;
+    state.scrollVelocity *= 0.9;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================
+   THROW-AWAY INTERACTIVE CARD DECK
+   ========================= */
 function initDeck() {
   const stack = document.getElementById('deck-stack');
   const shell = document.getElementById('deck-shell');
+  const cursor = document.getElementById('deck-cursor');
   const dotsWrap = document.getElementById('deck-dots');
   const cards = [...stack.querySelectorAll('.deck-card')];
   const angles = [0, -3.5, 3, -2];
+  let busy = false;
 
   dotsWrap.innerHTML = cards.map((_, i) => `<span class="deck-dot${i === 0 ? ' active' : ''}"></span>`).join('');
   const dots = [...dotsWrap.querySelectorAll('.deck-dot')];
 
-  function layout() {
+  function restack(useGsap = true) {
     const total = cards.length;
     cards.forEach((card, i) => {
       const pos = (i - state.deckIndex + total) % total;
       const rot = pos === 0 ? 0 : angles[pos % angles.length];
       const y = pos * 10;
       const scale = 1 - pos * 0.04;
+      const opacity = pos > 3 ? 0 : 1 - pos * 0.08;
       card.style.zIndex = String(total - pos);
-      card.style.opacity = pos > 3 ? '0' : String(1 - pos * 0.08);
-      card.style.transform = `translateY(${y}px) rotate(${rot}deg) scale(${scale})`;
+      if (useGsap && typeof window.gsap !== 'undefined') {
+        window.gsap.to(card, { x: 0, y, rotation: rot, scale, opacity, duration: 0.55, ease: 'back.out(1.8)' });
+      } else {
+        card.style.transform = `translateY(${y}px) rotate(${rot}deg) scale(${scale})`;
+        card.style.opacity = String(opacity);
+      }
     });
     dots.forEach((d, i) => d.classList.toggle('active', i === state.deckIndex));
   }
 
   function next() {
+    if (busy) return;
+    const topCard = cards[state.deckIndex];
+    const dir = Math.random() > 0.5 ? 1 : -1;
     state.deckIndex = (state.deckIndex + 1) % cards.length;
-    layout();
+    if (typeof window.gsap !== 'undefined') {
+      busy = true;
+      window.gsap.to(topCard, {
+        x: dir * 420,
+        y: -40,
+        rotation: dir * 18,
+        opacity: 0,
+        duration: 0.34,
+        ease: 'power2.in',
+        onComplete: () => {
+          restack(true);
+          busy = false;
+        },
+      });
+    } else {
+      restack(false);
+    }
   }
 
-  layout();
+  restack(false);
   shell.addEventListener('click', next);
   shell.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      next();
-    }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
   });
+
+  if (cursor) {
+    shell.addEventListener('mouseenter', () => cursor.classList.add('is-visible'));
+    shell.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+    shell.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+  }
 }
 
-/* FAQ Chat-Bubble Accordion */
+/* =========================
+   FAQ CHAT-BUBBLE ACCORDION
+   ========================= */
 function initFaq() {
   const items = [...document.querySelectorAll('.faq-item')];
   items.forEach((item) => {
@@ -299,23 +380,25 @@ function initFaq() {
   });
 }
 
-/* Curved Hero Marquee Scroll Loop */
-function initMarquee() {
+/* =========================
+   CURVED HERO MARQUEE LOOP
+   ========================= */
+function initHeroMarquee() {
   const tp = document.getElementById('marquee-textpath');
-  if (!tp) return;
+  if (!tp || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let offset = 0;
   function tick() {
-    offset -= 0.045;
+    offset -= 0.045 + Math.abs(state.scrollVelocity) * 0.004;
     if (offset < -50) offset = 0;
     tp.setAttribute('startOffset', `${offset}%`);
     requestAnimationFrame(tick);
   }
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    requestAnimationFrame(tick);
-  }
+  requestAnimationFrame(tick);
 }
 
-/* About Kinetic Word Highlight */
+/* =========================
+   ABOUT WORD-BY-WORD LIGHT UP
+   ========================= */
 function initAboutWords() {
   const el = document.getElementById('about-statement');
   if (!el) return;
@@ -326,7 +409,7 @@ function initAboutWords() {
   function update() {
     const rect = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.25)));
+    const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.2)));
     const litCount = Math.round(progress * spans.length);
     spans.forEach((s, i) => s.classList.toggle('is-lit', i < litCount));
   }
@@ -334,63 +417,160 @@ function initAboutWords() {
   update();
 }
 
-/* Services Winding Orange Path Draw */
-function initServicesPath() {
-  const path = document.getElementById('services-path-active');
-  const stage = document.querySelector('.services-stage');
-  if (!path || !stage) return;
-  const len = path.getTotalLength();
-  path.style.strokeDasharray = String(len);
-  path.style.strokeDashoffset = String(len);
+/* =========================
+   LENIS + GSAP CHOREOGRAPHY
+   ========================= */
+function initMotion() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loader = document.getElementById('loader');
 
-  function update() {
-    const rect = stage.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / Math.max(1, rect.height * 0.85)));
-    path.style.strokeDashoffset = String(len * (1 - p));
+  // Lenis buttery smooth scroll
+  if (!reduced && typeof window.Lenis !== 'undefined') {
+    const lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    state.lenis = lenis;
+    lenis.on('scroll', (e) => {
+      state.scrollVelocity = e.velocity || 0;
+      if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.update();
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
   }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
 
-/* GSAP Entrance Polish (gracefully optional) */
-function initGsap() {
-  if (typeof window.gsap === 'undefined') return;
+  // Smooth anchor jumps through Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (target && state.lenis) {
+        e.preventDefault();
+        state.lenis.scrollTo(target, { offset: -20 });
+      }
+    });
+  });
+
+  if (reduced || typeof window.gsap === 'undefined') {
+    if (loader) loader.style.display = 'none';
+    return;
+  }
+
   const g = window.gsap;
-  g.from('.h1-line', {
-    y: 44,
-    opacity: 0,
-    duration: 0.75,
-    stagger: 0.1,
-    ease: 'power3.out',
-    clearProps: 'transform,opacity',
-  });
-  g.from('.hero-pill', {
-    scale: 0.6,
-    opacity: 0,
-    duration: 0.6,
-    stagger: 0.08,
-    delay: 0.28,
-    ease: 'back.out(2)',
-    clearProps: 'opacity',
-  });
-  g.from('.hero-art', {
-    y: 28,
-    opacity: 0,
-    duration: 0.8,
-    delay: 0.2,
-    ease: 'power2.out',
-    clearProps: 'transform,opacity',
-  });
+  if (typeof window.ScrollTrigger !== 'undefined') {
+    g.registerPlugin(window.ScrollTrigger);
+  }
 
+  // 1. Snappy playful curtain intro -> Hero choreography
+  const tl = g.timeline();
+  if (loader) {
+    tl.to('.loader-word', { scale: 1.12, duration: 0.28, ease: 'back.out(2)' })
+      .to('.loader-band', { yPercent: -100, duration: 0.42, ease: 'power3.inOut' }, '+=0.05')
+      .to(loader, { yPercent: -100, duration: 0.5, ease: 'power3.inOut', onComplete: () => { loader.style.display = 'none'; } }, '-=0.22');
+  }
+
+  tl.from('.h1-line', {
+    yPercent: 110,
+    duration: 0.8,
+    stagger: 0.09,
+    ease: 'power4.out',
+    clearProps: 'transform',
+  }, '-=0.28')
+  .from('.hero-pill', {
+    scale: 0,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: 'back.out(2.6)',
+    clearProps: 'opacity',
+  }, '-=0.5')
+  .from('.hero-art-wrap', {
+    y: 42,
+    opacity: 0,
+    scale: 0.94,
+    duration: 0.85,
+    ease: 'back.out(1.4)',
+    clearProps: 'transform,opacity',
+  }, '-=0.55');
+
+  // Side loop ribbon draw-in
   document.querySelectorAll('.draw-stroke').forEach((p) => {
     const len = p.getTotalLength();
     g.set(p, { strokeDasharray: len, strokeDashoffset: len });
-    g.to(p, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out', delay: 0.15 });
+    g.to(p, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.out', delay: 0.35 });
   });
+
+  if (typeof window.ScrollTrigger === 'undefined') return;
+
+  // 2. Winding orange services path scrubbed to scroll
+  const sPath = document.getElementById('services-path-active');
+  if (sPath) {
+    const len = sPath.getTotalLength();
+    g.set(sPath, { strokeDasharray: len, strokeDashoffset: len });
+    g.to(sPath, {
+      strokeDashoffset: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.services-stage',
+        start: 'top 72%',
+        end: 'bottom 80%',
+        scrub: 0.6,
+      },
+    });
+  }
+
+  // 3. Staggered bouncy reveals for sections
+  g.utils.toArray('.service-item').forEach((item, i) => {
+    const fromX = i % 2 === 0 ? 50 : -50;
+    g.from(item, {
+      x: fromX,
+      opacity: 0,
+      scale: 0.92,
+      duration: 0.75,
+      ease: 'back.out(2)',
+      scrollTrigger: { trigger: item, start: 'top 84%', once: true },
+    });
+  });
+
+  g.utils.toArray('.dual-heading').forEach((hd) => {
+    g.from(hd, {
+      y: 38,
+      opacity: 0,
+      scale: 0.94,
+      duration: 0.7,
+      ease: 'back.out(1.8)',
+      scrollTrigger: { trigger: hd, start: 'top 86%', once: true },
+    });
+  });
+
+  // 4. Footer giant NABEEL wordmark scroll-stretch
+  const giant = document.getElementById('footer-giant-word');
+  if (giant) {
+    g.fromTo(giant,
+      { scaleY: 0.45, y: 60 },
+      {
+        scaleY: 1,
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.footer',
+          start: 'top 85%',
+          end: 'bottom bottom',
+          scrub: 0.8,
+        },
+      }
+    );
+  }
 }
 
-/* Navigation, Drawer, Contact Overlay & Modals */
+/* =========================
+   UI EVENTS & DATA LOADING
+   ========================= */
 function initUI() {
   const ham = document.getElementById('ham-btn');
   const drawer = document.getElementById('mobile-drawer');
@@ -415,36 +595,33 @@ function initUI() {
     overlay.setAttribute('aria-hidden', 'true');
   });
 
-  document.getElementById('filter-pills').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-filter]');
+  document.getElementById('app-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-platform]');
     if (!btn) return;
-    state.filter = btn.dataset.filter;
-    document.querySelectorAll('.filter-pill').forEach((p) => {
+    state.platform = btn.dataset.platform;
+    document.querySelectorAll('#app-filters .filter-pill').forEach((p) => {
       const active = p === btn;
       p.classList.toggle('active', active);
       p.setAttribute('aria-selected', String(active));
     });
-    renderGrid();
+    renderApps();
   });
 
-  document.getElementById('work-search').addEventListener('input', (e) => {
-    state.query = e.target.value;
-    renderGrid();
+  document.getElementById('app-search').addEventListener('input', (e) => {
+    state.appQuery = e.target.value;
+    renderApps();
   });
 
-  document.getElementById('projects-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.project-card');
+  document.getElementById('repo-search').addEventListener('input', (e) => {
+    state.repoQuery = e.target.value;
+    renderRepos();
+  });
+
+  document.getElementById('apps-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.project-card[data-app-slug]');
     if (!card) return;
-    const id = card.dataset.itemId;
-    if (id.startsWith('app:')) {
-      const slug = id.slice(4);
-      const app = state.apps.find((a) => a.slug === slug);
-      if (app) openAppModal(app);
-    } else if (id.startsWith('repo:')) {
-      const name = id.slice(5);
-      const repo = state.repos.find((r) => r.name === name);
-      if (repo?.html_url) window.open(repo.html_url, '_blank', 'noopener');
-    }
+    const app = state.apps.find((a) => a.slug === card.dataset.appSlug);
+    if (app) openAppModal(app);
   });
 
   const modal = document.getElementById('app-modal');
@@ -471,14 +648,15 @@ async function loadData() {
   } catch {
     // Graceful offline fallback
   }
-  renderGrid();
+  renderApps();
+  renderRepos();
 }
 
 initUI();
 initDeck();
 initFaq();
-initMarquee();
+initHeroMarquee();
+initShowcaseMarquee();
 initAboutWords();
-initServicesPath();
 loadData();
-window.addEventListener('load', initGsap);
+window.addEventListener('load', initMotion);

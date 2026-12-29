@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nabeel Musthafa — Apps &amp; Open Source</title>
-  <meta name="description" content="Direct Android, Windows, and Linux apps plus open-source projects by Nabeel Musthafa." />
+  <meta name="description" content="Direct Android, Windows, and Linux apps plus open-source GitHub repositories by Nabeel Musthafa." />
   <meta name="theme-color" content="#FAE3E2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,11 +12,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Quick Curtain Preloader (sweeps away fast!) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-band"></div>
+    <div class="loader-word">NABEEL</div>
+  </div>
+
   <!-- Fixed Floating Header -->
   <header class="header">
     <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-left">
-        <a href="#work" class="nav-pill">Work</a>
+        <a href="#apps" class="nav-pill">Apps</a>
+        <a href="#repos" class="nav-pill">Repos</a>
         <a href="#about" class="nav-pill">About</a>
         <a href="#faq" class="nav-pill">FAQ</a>
       </div>
@@ -50,7 +57,8 @@
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="#work" class="mobile-nav-link">Work</a>
+      <a href="#apps" class="mobile-nav-link">Apps</a>
+      <a href="#repos" class="mobile-nav-link">Repos</a>
       <a href="#about" class="mobile-nav-link">About</a>
       <a href="#services" class="mobile-nav-link">What I Build</a>
       <a href="#faq" class="mobile-nav-link">FAQ</a>
@@ -83,8 +91,8 @@
 
       <div class="hero-headline-wrap">
         <h1 class="hero-h1">
-          <span class="h1-line">APPS THAT</span>
-          <span class="h1-line">ACTUALLY SHIP</span>
+          <span class="h1-mask"><span class="h1-line">APPS THAT</span></span>
+          <span class="h1-mask"><span class="h1-line">ACTUALLY SHIP</span></span>
         </h1>
         <span class="hero-pill pill-one">Android · Win · Linux</span>
         <span class="hero-pill pill-two">Independent builder</span>
@@ -101,7 +109,7 @@
           <defs>
             <path id="marqueeCurve" d="M -80,210 Q 800,15 1680,210" />
           </defs>
-          <path d="M -80,210 Q 800,15 1680,210" stroke="#FF5400" stroke-width="88" fill="none" stroke-linecap="round" />
+          <path id="marqueeRibbon" d="M -80,210 Q 800,15 1680,210" stroke="#FF5400" stroke-width="88" fill="none" stroke-linecap="round" />
           <text class="marquee-text" dy="18">
             <textPath href="#marqueeCurve" id="marquee-textpath" startOffset="0%">
               DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •  DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •
@@ -124,64 +132,58 @@
       </div>
     </section>
 
-    <!-- 3. HORIZONTAL SHOWCASE STRIP -->
+    <!-- 3. VELOCITY-REACTIVE SHOWCASE STRIP -->
     <section class="section-showcase" aria-label="Visual showcase">
       <div class="showcase-track" id="showcase-track">
-        <div class="showcase-slide"><img src="assets/showcase-mobile.jpg" alt="Android and mobile apps illustration" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-tools.jpg" alt="Desktop tools and security illustration" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-vault.jpg" alt="CTF vault labs illustration" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-vision.jpg" alt="AI vision tools illustration" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-filesync.jpg" alt="File synchronization illustration" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-kerala.jpg" alt="Kerala resorts dataset illustration" loading="lazy" /></div>
-        <!-- Seamless duplicate set -->
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-mobile.jpg" alt="" loading="lazy" /></div>
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-tools.jpg" alt="" loading="lazy" /></div>
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-vault.jpg" alt="" loading="lazy" /></div>
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-vision.jpg" alt="" loading="lazy" /></div>
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-filesync.jpg" alt="" loading="lazy" /></div>
-        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-kerala.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/app-ember.svg" alt="Ember music player poster" /></div>
+        <div class="showcase-slide"><img src="assets/app-instaguard.svg" alt="InstaGuard focus blocker poster" /></div>
+        <div class="showcase-slide"><img src="assets/app-pureguard.svg" alt="PureGuard DNS guard poster" /></div>
+        <div class="showcase-slide"><img src="assets/app-softear.svg" alt="SoftEar acoustic comfort poster" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-vault.jpg" alt="CTF vault labs poster" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-vision.jpg" alt="AI vision tools poster" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-tools.jpg" alt="Desktop tools poster" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-filesync.jpg" alt="File synchronization poster" loading="lazy" /></div>
       </div>
     </section>
 
-    <!-- 4. SELECTED WORKS & APPS -->
-    <section id="work" class="section-projects">
+    <!-- 4. DEDICATED APPS & SOFTWARE SECTION -->
+    <section id="apps" class="section-apps">
       <div class="projects-header">
-        <span class="eyebrow eyebrow-corner">Featured apps &amp; repos</span>
+        <span class="eyebrow eyebrow-corner">Direct downloads · <span id="apps-count">00</span> live</span>
         <div class="dual-heading">
-          <h2 class="section-heading">SELECTED<br />WORKS</h2>
-          <div class="section-heading shadow-layer" aria-hidden="true">SELECTED<br />WORKS</div>
+          <h2 class="section-heading">APPS &amp;<br />SOFTWARE</h2>
+          <div class="section-heading shadow-layer" aria-hidden="true">APPS &amp;<br />SOFTWARE</div>
         </div>
       </div>
 
       <div class="filter-bar">
-        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter items">
-          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="android">Android</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="windows">Windows</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="linux">Linux</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="repo">Open Source</button>
+        <div class="filter-pills" id="app-filters" role="tablist" aria-label="Filter apps by platform">
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-platform="all">All platforms</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="android">Android</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="windows">Windows</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="linux">Linux</button>
         </div>
-        <label class="search-pill" aria-label="Search apps and repositories">
+        <label class="search-pill" aria-label="Search apps">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M21 21l-4.2-4.2" />
           </svg>
-          <input id="work-search" type="search" placeholder="Search apps or repos" autocomplete="off" />
+          <input id="app-search" type="search" placeholder="Search apps" autocomplete="off" />
         </label>
       </div>
 
-      <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <div class="projects-grid" id="apps-grid" aria-live="polite"></div>
 
       <div class="projects-end">
         <p class="projects-end-para">
-          WE’RE AIMING FOR 50 APPS, AND THIS IS JUST THE START.
+          FOUR LIVE TODAY. AIMING FOR FIFTY.
         </p>
         <span class="end-pill ep-one">Direct APKs</span>
         <span class="end-pill ep-two">Free forever</span>
         <span class="end-pill ep-three">More shipping</span>
-        <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="cta-btn cta-large">
+        <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="cta-btn cta-large">
           <span class="cta-hover-fill" aria-hidden="true"></span>
-          <span class="cta-text">See all repositories</span>
+          <span class="cta-text">All GitHub Releases</span>
           <span class="cta-arrow" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 12L12 4M6 4h6v6" />
@@ -191,7 +193,47 @@
       </div>
     </section>
 
-    <!-- 5. WHAT I BUILD (WINDING ORANGE PATH) -->
+    <!-- 5. SEPARATE DEDICATED GITHUB REPOSITORIES SECTION -->
+    <section id="repos" class="section-repos">
+      <div class="repos-shell">
+        <div class="projects-header">
+          <span class="eyebrow eyebrow-corner">GitHub · <span id="repos-count">—</span> public repos</span>
+          <div class="dual-heading">
+            <h2 class="section-heading">OPEN SOURCE<br />REPOS</h2>
+            <div class="section-heading shadow-layer" aria-hidden="true">OPEN SOURCE<br />REPOS</div>
+          </div>
+        </div>
+
+        <div class="repos-toolbar">
+          <p class="repos-intro">Live-synced straight from <strong>@nabeelmusthafawork</strong> — scripts, CTF labs, tools, and experiments.</p>
+          <label class="search-pill" aria-label="Search GitHub repositories">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.2-4.2" />
+            </svg>
+            <input id="repo-search" type="search" placeholder="Search repos" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="repos-grid" id="repos-grid" aria-live="polite">
+          <p class="projects-empty">Loading repositories…</p>
+        </div>
+
+        <div class="repos-footer-cta">
+          <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="cta-btn cta-large">
+            <span class="cta-hover-fill" aria-hidden="true"></span>
+            <span class="cta-text">Browse on GitHub</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12L12 4M6 4h6v6" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHAT I BUILD (WINDING ORANGE PATH) -->
     <section id="services" class="section-services">
       <div class="services-header">
         <span class="eyebrow eyebrow-corner">What I build</span>
@@ -252,8 +294,8 @@
                 <path d="M12 32h40M32 12v40" />
               </svg>
             </span>
-            <h3 class="service-title">TOOLS &amp; DATA</h3>
-            <p class="service-bubble">Scrapers, AI vision scripts, and clean datasets built to save hours.</p>
+            <h3 class="service-title">TOOLS &amp; AUTOMATION</h3>
+            <p class="service-bubble">Fast Python utilities, AI vision tools, and sync scripts built to save hours.</p>
           </div>
 
           <div class="service-item s-right">
@@ -270,7 +312,7 @@
       </div>
     </section>
 
-    <!-- 6. ORANGE CARD DECK (HOW DOWNLOADS WORK) -->
+    <!-- 7. ORANGE CARD DECK (HOW DOWNLOADS WORK) -->
     <section id="how" class="section-deck">
       <div class="deck-header">
         <span class="eyebrow eyebrow-corner">How it works</span>
@@ -281,6 +323,7 @@
       </div>
 
       <div class="deck-shell" id="deck-shell" role="button" tabindex="0" aria-label="Click to flip to the next card">
+        <div class="deck-cursor" id="deck-cursor" aria-hidden="true">NEXT →</div>
         <div class="deck-stack" id="deck-stack">
           <article class="deck-card">
             <h3 class="deck-title">Every app lives on GitHub Releases, never inside bloated stores.</h3>
@@ -289,7 +332,7 @@
               <div class="deck-badge">01</div>
               <div>
                 <div class="deck-label">GitHub Releases CDN</div>
-                <div class="deck-sub">Tap to see next card →</div>
+                <div class="deck-sub">Click anywhere to toss this card →</div>
               </div>
             </div>
           </article>
@@ -301,19 +344,19 @@
               <div class="deck-badge">02</div>
               <div>
                 <div class="deck-label">Cross-Platform First</div>
-                <div class="deck-sub">Tap to see next card →</div>
+                <div class="deck-sub">Click anywhere to toss this card →</div>
               </div>
             </div>
           </article>
 
           <article class="deck-card">
             <h3 class="deck-title">Target is 50 focused apps under one roof.</h3>
-            <p class="deck-copy">Starting with the first 5 releases and scaling up cleanly via a single JSON manifest. Every app gets its own tag so versions never collide.</p>
+            <p class="deck-copy">Ember, InstaGuard, PureGuard, and SoftEar are live right now—scaling cleanly via a single JSON manifest so versions never collide.</p>
             <div class="deck-foot">
               <div class="deck-badge">03</div>
               <div>
                 <div class="deck-label">50-App Roadmap</div>
-                <div class="deck-sub">Tap to see next card →</div>
+                <div class="deck-sub">Click anywhere to toss this card →</div>
               </div>
             </div>
           </article>
@@ -325,7 +368,7 @@
               <div class="deck-badge">04</div>
               <div>
                 <div class="deck-label">Direct &amp; Clean</div>
-                <div class="deck-sub">Tap to see next card →</div>
+                <div class="deck-sub">Click anywhere to toss this card →</div>
               </div>
             </div>
           </article>
@@ -335,7 +378,7 @@
       </div>
     </section>
 
-    <!-- 7. FAQ CHAT-BUBBLE ACCORDION -->
+    <!-- 8. FAQ CHAT-BUBBLE ACCORDION -->
     <section id="faq" class="section-faq">
       <div class="faq-left">
         <p class="eyebrow">Frequently asked questions</p>
@@ -423,7 +466,7 @@
     </section>
   </main>
 
-  <!-- 8. FULL-BLEED ORANGE FOOTER -->
+  <!-- 9. FULL-BLEED ORANGE FOOTER -->
   <footer class="footer">
     <svg class="footer-bg-texture" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-120 180 C 160 20, 320 420, 560 260 C 800 100, 740 520, 1080 320 C 1320 180, 1460 400, 1580 280" stroke="rgba(255,255,255,0.12)" stroke-width="26" stroke-linecap="round" />
@@ -446,7 +489,7 @@
           </button>
           <div class="footer-email-block">
             <span class="footer-label">Email me</span>
-            <a href="mailto:nabeelmusthafaofficial@gmail.com" class="footer-link">nabeelmusthafaofficial@gmail.com</a>
+            <a href="mailto:nabeelmusthafaofficial@gmail.com" class="footer-link bouncy-link">nabeelmusthafaofficial@gmail.com</a>
           </div>
         </div>
 
@@ -454,15 +497,16 @@
           <div class="footer-cols">
             <div>
               <span class="footer-label">Main Menu</span>
-              <a href="#work" class="footer-link">Work &amp; Apps</a>
-              <a href="#about" class="footer-link">About</a>
-              <a href="#faq" class="footer-link">FAQ</a>
+              <a href="#apps" class="footer-link bouncy-link">Apps &amp; Software</a>
+              <a href="#repos" class="footer-link bouncy-link">GitHub Repos</a>
+              <a href="#about" class="footer-link bouncy-link">About</a>
+              <a href="#faq" class="footer-link bouncy-link">FAQ</a>
             </div>
             <div>
               <span class="footer-label">Links</span>
-              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
-              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link">Releases ↗</a>
-              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link">Source ↗</a>
+              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link bouncy-link">GitHub ↗</a>
+              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link bouncy-link">Releases ↗</a>
+              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link bouncy-link">Source ↗</a>
             </div>
           </div>
           <div class="footer-meta-row">
@@ -474,7 +518,7 @@
 
       <div class="footer-bottom">
         <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
-        <div class="footer-giant-word" aria-hidden="true">NABEEL</div>
+        <div class="footer-giant-word" id="footer-giant-word" aria-hidden="true">NABEEL</div>
       </div>
     </div>
   </footer>
@@ -509,7 +553,7 @@
     </div>
   </div>
 
-  <!-- App / Repo Download Modal -->
+  <!-- App Download Modal -->
   <dialog id="app-modal" class="modal" aria-labelledby="modal-title">
     <div class="modal-body">
       <div class="modal-top">
@@ -533,6 +577,7 @@
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="app.js" defer></script>
