@@ -674,40 +674,85 @@ function initMagneticHeadings() {
   });
 }
 
-/* K. Winding Orange Services Path + back.out(3.5) Proximity Pop */
+/* K. Exact Two26 Winding Orange Path + Inline Width-Expanding Icons + Bubble Pops */
 function initServicesPath() {
   if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
   const g = window.gsap;
-  const path = document.getElementById('services-path-active');
-  const stage = document.querySelector('.services-stage');
-  if (!path || !stage) return;
+  const section = document.querySelector('.section-services-body');
+  if (!section) return;
 
-  const tl = g.timeline({
-    scrollTrigger: { trigger: stage, start: 'top 70%', end: 'bottom 70%', scrub: 1.2, invalidateOnRefresh: true },
+  const desktopPath = document.getElementById('services-path-active');
+  const mobilePath = document.getElementById('services-path-mobile-active');
+  const paths = [desktopPath, mobilePath].filter(Boolean);
+  const layers = [...section.querySelectorAll('.service-layer')];
+  const hasDraw = typeof window.DrawSVGPlugin !== 'undefined';
+
+  // Initial dark path state
+  paths.forEach((p) => {
+    if (hasDraw) {
+      g.set(p, { drawSVG: '0%' });
+    } else {
+      const len = p.getTotalLength();
+      g.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    }
   });
 
-  if (typeof window.DrawSVGPlugin !== 'undefined') {
-    g.set(path, { drawSVG: '0%' });
-    tl.to(path, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
-  } else {
-    const len = path.getTotalLength();
-    g.set(path, { strokeDasharray: len, strokeDashoffset: len });
-    tl.to(path, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
-  }
-
-  const items = [...document.querySelectorAll('.service-item')];
-  items.forEach((item, idx) => {
-    const point = idx / Math.max(1, items.length - 1);
-    const start = Math.max(0, point - 0.04);
-    const icon = item.querySelector('.service-icon');
-    const bubble = item.querySelector('.service-bubble');
-    if (icon) {
-      g.set(icon, { scale: 0, opacity: 0 });
-      tl.to(icon, { scale: 1, opacity: 1, duration: 0.14, ease: 'back.out(3.5)' }, start);
+  // Measure natural width of each inline icon, then collapse to 0 so words push apart on scroll!
+  const specs = layers.map((layer) => {
+    const block = layer.querySelector('.service-block');
+    const svgWrap = block.querySelector('.service-svg');
+    const para = block.querySelector('.service-block-para-wrapper');
+    let targetW = 0;
+    if (svgWrap) {
+      targetW = svgWrap.getBoundingClientRect().width || parseFloat(getComputedStyle(svgWrap).width) || 88;
+      g.set(svgWrap, { width: 0, scale: 0, opacity: 0, overflow: 'hidden', margin: 0 });
     }
-    if (bubble) {
-      g.set(bubble, { scale: 0, rotation: 0, opacity: 0 });
-      tl.to(bubble, { scale: 1, rotation: -5, opacity: 1, duration: 0.14, ease: 'back.out(3.5)' }, start + 0.02);
+    if (para) {
+      g.set(para, { scale: 0, rotation: 0, opacity: 0 });
+    }
+    return { svgWrap, para, targetW };
+  });
+
+  const tl = g.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: 'top 70%',
+      end: 'bottom 70%',
+      scrub: 1.2,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  // Scrub both desktop & mobile winding paths from 0% -> 100%
+  paths.forEach((p) => {
+    if (hasDraw) {
+      tl.to(p, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
+    } else {
+      tl.to(p, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
+    }
+  });
+
+  // Pop each inline icon open between the two words + tilted description bubble as line reaches it
+  specs.forEach(({ svgWrap, para, targetW }, idx) => {
+    const point = idx / Math.max(1, specs.length - 1);
+    const startTime = Math.max(0, point - 0.04);
+    if (svgWrap) {
+      tl.to(svgWrap, {
+        width: targetW,
+        scale: 1,
+        opacity: 1,
+        duration: 0.14,
+        ease: 'back.out(3.5)',
+      }, startTime);
+    }
+    if (para) {
+      tl.to(para, {
+        scale: 1,
+        rotation: -5,
+        opacity: 1,
+        duration: 0.14,
+        ease: 'back.out(3.5)',
+      }, startTime + 0.02);
     }
   });
 }
