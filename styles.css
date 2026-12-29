@@ -970,20 +970,67 @@ code {
 }
 
 @media (max-width: 520px) {
-  .services-wrapper { padding-top: 5rem; gap: 2.5rem; }
+  .services-wrapper { padding-top: 6rem; gap: 2rem; }
+  .section-services-body { font-size: 16px; min-height: 1120px; }
   .services-path-svg,
   .services-path-svg-dark { display: none; }
-  .service-path-mobile { display: block; position: relative; width: 100%; height: auto; opacity: 0.25; }
-  .service-path-mobile-dark { display: block; position: absolute; inset: 0; width: 100%; height: auto; z-index: 2; }
-  .services-layers { gap: 8.5em; height: auto; top: 50%; padding: 4em 0; }
-  .service-layer { font-size: 0.65em; height: auto; }
-  .service-block.one { right: -10%; }
-  .service-block.two { left: -12%; }
-  .service-block.three { right: -12%; }
-  .service-block.four { right: -4%; }
-  .service-block.five { left: -8%; }
-  .service-block.six { right: -10%; }
-  .service-block.seven { left: -10%; }
+  .service-path-mobile { display: block; position: relative; width: 100%; height: 1120px; opacity: 0.22; }
+  .service-path-mobile-dark { display: block; position: absolute; inset: 0; width: 100%; height: 1120px; z-index: 2; }
+  .services-layers {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    gap: 0;
+    padding: 0;
+  }
+  .service-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    padding: 0 18px;
+    display: flex;
+    transform: translateY(-50%);
+  }
+  .service-layer:nth-child(1) { top: 7%; justify-content: flex-end; }
+  .service-layer:nth-child(2) { top: 21%; justify-content: flex-start; }
+  .service-layer:nth-child(3) { top: 35%; justify-content: flex-end; }
+  .service-layer:nth-child(4) { top: 49%; justify-content: flex-start; }
+  .service-layer:nth-child(5) { top: 63%; justify-content: flex-end; }
+  .service-layer:nth-child(6) { top: 77%; justify-content: flex-start; }
+  .service-layer:nth-child(7) { top: 91%; justify-content: flex-end; }
+  .service-block.one,
+  .service-block.two,
+  .service-block.three,
+  .service-block.four,
+  .service-block.five,
+  .service-block.six,
+  .service-block.seven {
+    position: relative;
+    left: auto;
+    right: auto;
+    font-size: 16px;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: rgba(248, 238, 232, 0.94);
+    backdrop-filter: blur(4px);
+  }
+  .service-text {
+    font-size: 32px;
+    line-height: 0.9;
+    -webkit-text-stroke: 0;
+  }
+  .service-svg {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 /* =========================

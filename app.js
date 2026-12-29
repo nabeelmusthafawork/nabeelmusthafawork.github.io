@@ -713,6 +713,53 @@ function initServicesPath() {
     return { svgWrap, para, targetW };
   });
 
+  const isMobile = window.innerWidth <= 520;
+
+  if (isMobile) {
+    // Mobile: sleek thumb-scrubbed river line + crisp per-row pop-in & icon expansion
+    const mp = mobilePath;
+    if (mp) {
+      const mTl = g.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          end: 'bottom 72%',
+          scrub: 0.7,
+          invalidateOnRefresh: true,
+        },
+      });
+      if (hasDraw) {
+        mTl.to(mp, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
+      } else {
+        mTl.to(mp, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
+      }
+    }
+
+    layers.forEach((layer, idx) => {
+      const block = layer.querySelector('.service-block');
+      const { svgWrap, targetW } = specs[idx];
+      const fromX = idx % 2 === 0 ? 36 : -36;
+      const rTl = g.timeline({
+        scrollTrigger: {
+          trigger: layer,
+          start: 'top 84%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+      rTl.from(block, { x: fromX, opacity: 0, duration: 0.5, ease: 'back.out(1.8)' }, 0);
+      if (svgWrap) {
+        rTl.to(svgWrap, {
+          width: targetW || 42,
+          scale: 1,
+          opacity: 1,
+          duration: 0.52,
+          ease: 'back.out(3.2)',
+        }, 0.14);
+      }
+    });
+    return;
+  }
+
   const tl = g.timeline({
     scrollTrigger: {
       trigger: section,
@@ -723,14 +770,14 @@ function initServicesPath() {
     },
   });
 
-  // Scrub both desktop & mobile winding paths from 0% -> 100%
-  paths.forEach((p) => {
+  // Scrub desktop winding path from 0% -> 100%
+  if (desktopPath) {
     if (hasDraw) {
-      tl.to(p, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
+      tl.to(desktopPath, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
     } else {
-      tl.to(p, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
+      tl.to(desktopPath, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
     }
-  });
+  }
 
   // Pop each inline icon open between the two words + tilted description bubble as line reaches it
   specs.forEach(({ svgWrap, para, targetW }, idx) => {
