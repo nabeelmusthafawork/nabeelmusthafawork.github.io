@@ -82,11 +82,10 @@ function buildCategoryFilters() {
 function renderApps() {
   const list = document.getElementById('apps-list');
   const count = state.apps.length;
-  document.getElementById('apps-count').textContent = String(count);
-  document.getElementById('meta-apps').textContent = `${count} ${count === 1 ? 'app' : 'apps'} published`;
+  document.getElementById('apps-count').textContent = String(count).padStart(2, '0');
 
   if (count === 0) {
-    list.innerHTML = `<p class="empty-note">The first five releases are being prepared. Direct downloads for Android, Windows, and Linux will appear here as they ship.</p>`;
+    list.innerHTML = `<p class="empty-note">First five builds are on the way. Android, Windows, and Linux downloads will land here.</p>`;
     return;
   }
 
@@ -274,10 +273,6 @@ async function loadRepos() {
 }
 
 function bindEvents() {
-  document.getElementById('meta-os').textContent = state.detectedOS
-    ? PLATFORM_LABELS[state.detectedOS]
-    : 'Web';
-
   document.getElementById('app-search').addEventListener('input', (e) => {
     state.appQuery = e.target.value;
     renderApps();

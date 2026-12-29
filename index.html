@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nabeel Musthafa</title>
-  <meta name="description" content="Independent apps for Android, Windows, and Linux alongside open-source repositories by Nabeel Musthafa." />
-  <meta name="theme-color" content="#fafaf9" />
+  <meta name="description" content="Independent apps for Android, Windows, and Linux alongside open-source projects by Nabeel Musthafa." />
+  <meta name="theme-color" content="#F8EEE8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="header">
     <div class="container header-inner">
-      <a href="#" class="wordmark">Nabeel Musthafa</a>
+      <a href="#" class="wordmark">nabeel<span class="accent-dot">.</span></a>
       <nav class="nav" aria-label="Primary">
         <a href="#apps">Apps</a>
         <a href="#projects">Projects</a>
@@ -24,34 +24,33 @@
   </header>
 
   <main>
-    <section class="hero container enter">
-      <div class="hero-inner">
-        <p class="eyebrow">Software &amp; releases</p>
-        <h1>Independent apps, built to run directly on your device.</h1>
+    <section class="hero container">
+      <p class="eyebrow">Independent software</p>
+      <h1 class="display enter">
+        Small apps,<br />
+        built to run<br />
+        <span class="highlight-wrap">
+          directly.
+          <svg class="squiggle" viewBox="0 0 280 28" fill="none" aria-hidden="true">
+            <path d="M4 18C62 6 124 22 184 12C220 6 250 14 276 9" stroke="#FF5400" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </span>
+      </h1>
+
+      <div class="hero-bottom enter-delay">
         <p class="lead">
-          A growing catalog for Android, Windows, and Linux, hosted directly on GitHub without app stores or extra setup.
+          Direct downloads for Android, Windows, and Linux — straight from GitHub Releases. No app stores, no clutter.
         </p>
         <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary">Browse apps</a>
-          <a href="#projects" class="link-quiet">Open-source projects</a>
+          <a href="#apps" class="btn btn-accent">Browse apps</a>
+          <a href="#projects" class="link-under">Projects</a>
         </div>
-      </div>
-
-      <div class="hero-meta" aria-label="Overview">
-        <span id="meta-apps">0 apps published</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span>Target 50</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span id="meta-os">Web</span>
       </div>
     </section>
 
     <section id="apps" class="section container">
       <div class="section-head">
-        <div class="section-title-group">
-          <h2>Apps</h2>
-          <p class="section-count" id="apps-count">0</p>
-        </div>
+        <h2 class="section-title">Apps <sup id="apps-count" class="count">00</sup></h2>
         <div class="toolbar">
           <div class="tabs" id="platform-filters" role="tablist" aria-label="Filter by platform">
             <button type="button" class="tab active" role="tab" aria-selected="true" data-platform="all">All</button>
@@ -60,10 +59,6 @@
             <button type="button" class="tab" role="tab" aria-selected="false" data-platform="linux">Linux</button>
           </div>
           <label class="search" aria-label="Search apps">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M21 21l-4.2-4.2"></path>
-            </svg>
             <input id="app-search" type="search" placeholder="Search" autocomplete="off" />
           </label>
         </div>
@@ -75,27 +70,20 @@
 
     <section id="projects" class="section container">
       <div class="section-head">
-        <div class="section-title-group">
-          <h2>Projects</h2>
-          <p class="section-count" id="repos-count">—</p>
-        </div>
+        <h2 class="section-title">Projects <sup id="repos-count" class="count">—</sup></h2>
         <label class="search" aria-label="Search projects">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M21 21l-4.2-4.2"></path>
-          </svg>
           <input id="repo-search" type="search" placeholder="Search" autocomplete="off" />
         </label>
       </div>
 
       <div id="repos-list" class="repo-list" aria-live="polite">
-        <p class="empty-note">Loading repositories from GitHub.</p>
+        <p class="empty-note">Loading repositories…</p>
       </div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p>Nabeel Musthafa</p>
+    <div class="footer-mark">nabeel<span class="accent-dot">.</span></div>
     <div class="footer-links">
       <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener">Releases</a>
@@ -111,8 +99,8 @@
           <p id="modal-meta" class="mono muted"></p>
         </div>
         <button type="button" id="modal-close" class="close-btn" aria-label="Close">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"></path>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
           </svg>
         </button>
       </div>
@@ -121,7 +109,7 @@
       <div id="modal-downloads" class="modal-downloads"></div>
 
       <details class="install-note">
-        <summary>Install instructions</summary>
+        <summary>Install help</summary>
         <ul>
           <li><strong>Android (.apk)</strong> — Open the file and allow installs from your browser when prompted.</li>
           <li><strong>Windows (.exe / .msi)</strong> — If SmartScreen appears, choose More info then Run anyway.</li>
