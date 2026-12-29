@@ -3,124 +3,538 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nabeel Musthafa</title>
-  <meta name="description" content="Independent apps for Android, Windows, and Linux alongside open-source projects by Nabeel Musthafa." />
-  <meta name="theme-color" content="#F8EEE8" />
+  <title>Nabeel Musthafa — Apps &amp; Open Source</title>
+  <meta name="description" content="Direct Android, Windows, and Linux apps plus open-source projects by Nabeel Musthafa." />
+  <meta name="theme-color" content="#FAE3E2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Fixed Floating Header -->
   <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="wordmark">nabeel<span class="accent-dot">.</span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#apps">Apps</a>
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="nav-left">
+        <a href="#work" class="nav-pill">Work</a>
+        <a href="#about" class="nav-pill">About</a>
+        <a href="#faq" class="nav-pill">FAQ</a>
+      </div>
+
+      <a href="#top" class="nav-logo" aria-label="Nabeel Musthafa home">NABEEL</a>
+
+      <div class="nav-right">
+        <div class="nav-timing">
+          Android · Windows<br />
+          Linux · Open Source
+        </div>
+        <button type="button" class="cta-btn" data-open-contact>
+          <span class="cta-hover-fill" aria-hidden="true"></span>
+          <span class="cta-text">Let's Talk</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12L12 4M6 4h6v6" />
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="ham-btn" id="ham-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff5400" stroke-width="2.4" stroke-linecap="round">
+            <path class="ham-top" d="M4 8h16" />
+            <path class="ham-btm" d="M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero container">
-      <p class="eyebrow">Independent software</p>
-      <h1 class="display enter">
-        Small apps,<br />
-        built to run<br />
-        <span class="highlight-wrap">
-          directly.
-          <svg class="squiggle" viewBox="0 0 280 28" fill="none" aria-hidden="true">
-            <path d="M4 18C62 6 124 22 184 12C220 6 250 14 276 9" stroke="#FF5400" stroke-width="5" stroke-linecap="round" />
-          </svg>
-        </span>
-      </h1>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#work" class="mobile-nav-link">Work</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#services" class="mobile-nav-link">What I Build</a>
+      <a href="#faq" class="mobile-nav-link">FAQ</a>
+      <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="mobile-nav-link">GitHub ↗</a>
+    </div>
+    <button type="button" class="cta-btn cta-large" data-open-contact>
+      <span class="cta-hover-fill" aria-hidden="true"></span>
+      <span class="cta-text">Let's Talk</span>
+      <span class="cta-arrow" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12L12 4M6 4h6v6" />
+        </svg>
+      </span>
+    </button>
+  </div>
 
-      <div class="hero-bottom enter-delay">
-        <p class="lead">
-          Direct downloads for Android, Windows, and Linux — straight from GitHub Releases. No app stores, no clutter.
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="section-hero">
+      <div class="hero-loop hero-loop-left" aria-hidden="true">
+        <svg viewBox="0 0 280 560" fill="none">
+          <path class="draw-stroke" d="M-40 40 C 120 80, 220 200, 120 300 C 20 400, -30 220, 110 210 C 240 200, 210 430, -30 510" stroke="#FF5400" stroke-width="22" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="hero-loop hero-loop-right" aria-hidden="true">
+        <svg viewBox="0 0 280 560" fill="none">
+          <path class="draw-stroke" d="M320 60 C 140 100, 40 220, 160 310 C 260 385, 290 190, 130 220 C 0 245, 70 420, 320 490" stroke="#FF5400" stroke-width="22" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="hero-headline-wrap">
+        <h1 class="hero-h1">
+          <span class="h1-line">APPS THAT</span>
+          <span class="h1-line">ACTUALLY SHIP</span>
+        </h1>
+        <span class="hero-pill pill-one">Android · Win · Linux</span>
+        <span class="hero-pill pill-two">Independent builder</span>
+        <span class="hero-pill pill-three">No funny business</span>
+      </div>
+
+      <div class="hero-art-wrap">
+        <img src="assets/hero-characters.png" alt="Illustrated characters carrying APPS and device signs with two cats" class="hero-art" />
+      </div>
+
+      <!-- Curved Orange Marquee Ribbon -->
+      <div class="hero-marquee" aria-hidden="true">
+        <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <path id="marqueeCurve" d="M -80,210 Q 800,15 1680,210" />
+          </defs>
+          <path d="M -80,210 Q 800,15 1680,210" stroke="#FF5400" stroke-width="88" fill="none" stroke-linecap="round" />
+          <text class="marquee-text" dy="18">
+            <textPath href="#marqueeCurve" id="marquee-textpath" startOffset="0%">
+              DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •  DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT MANIFESTO -->
+    <section id="about" class="section-about">
+      <div class="about-inner">
+        <p class="eyebrow">A bit about me</p>
+        <p class="about-statement" id="about-statement">
+          I build small, focused apps meant to run straight on your phone or desktop. No app-store middlemen, no bloated installers—just direct GitHub releases for Android, Windows, and Linux.
         </p>
-        <div class="hero-actions">
-          <a href="#apps" class="btn btn-accent">Browse apps</a>
-          <a href="#projects" class="link-under">Projects</a>
-        </div>
+        <span class="about-pill ap-one">Target: 50 apps</span>
+        <span class="about-pill ap-two">Zero bloat</span>
+        <span class="about-pill ap-three">Direct releases</span>
       </div>
     </section>
 
-    <section id="apps" class="section container">
-      <div class="section-head">
-        <h2 class="section-title">Apps <sup id="apps-count" class="count">00</sup></h2>
-        <div class="toolbar">
-          <div class="tabs" id="platform-filters" role="tablist" aria-label="Filter by platform">
-            <button type="button" class="tab active" role="tab" aria-selected="true" data-platform="all">All</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-platform="android">Android</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-platform="windows">Windows</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-platform="linux">Linux</button>
-          </div>
-          <label class="search" aria-label="Search apps">
-            <input id="app-search" type="search" placeholder="Search" autocomplete="off" />
-          </label>
+    <!-- 3. HORIZONTAL SHOWCASE STRIP -->
+    <section class="section-showcase" aria-label="Visual showcase">
+      <div class="showcase-track" id="showcase-track">
+        <div class="showcase-slide"><img src="assets/showcase-mobile.jpg" alt="Android and mobile apps illustration" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-tools.jpg" alt="Desktop tools and security illustration" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-vault.jpg" alt="CTF vault labs illustration" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-vision.jpg" alt="AI vision tools illustration" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-filesync.jpg" alt="File synchronization illustration" loading="lazy" /></div>
+        <div class="showcase-slide"><img src="assets/showcase-kerala.jpg" alt="Kerala resorts dataset illustration" loading="lazy" /></div>
+        <!-- Seamless duplicate set -->
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-mobile.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-tools.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-vault.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-vision.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-filesync.jpg" alt="" loading="lazy" /></div>
+        <div class="showcase-slide" aria-hidden="true"><img src="assets/showcase-kerala.jpg" alt="" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED WORKS & APPS -->
+    <section id="work" class="section-projects">
+      <div class="projects-header">
+        <span class="eyebrow eyebrow-corner">Featured apps &amp; repos</span>
+        <div class="dual-heading">
+          <h2 class="section-heading">SELECTED<br />WORKS</h2>
+          <div class="section-heading shadow-layer" aria-hidden="true">SELECTED<br />WORKS</div>
         </div>
       </div>
 
-      <div id="category-filters" class="category-row" role="group" aria-label="Filter by category"></div>
-      <div id="apps-list" class="list" aria-live="polite"></div>
-    </section>
-
-    <section id="projects" class="section container">
-      <div class="section-head">
-        <h2 class="section-title">Projects <sup id="repos-count" class="count">—</sup></h2>
-        <label class="search" aria-label="Search projects">
-          <input id="repo-search" type="search" placeholder="Search" autocomplete="off" />
+      <div class="filter-bar">
+        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter items">
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="android">Android</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="windows">Windows</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="linux">Linux</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="repo">Open Source</button>
+        </div>
+        <label class="search-pill" aria-label="Search apps and repositories">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.2-4.2" />
+          </svg>
+          <input id="work-search" type="search" placeholder="Search apps or repos" autocomplete="off" />
         </label>
       </div>
 
-      <div id="repos-list" class="repo-list" aria-live="polite">
-        <p class="empty-note">Loading repositories…</p>
+      <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+
+      <div class="projects-end">
+        <p class="projects-end-para">
+          WE’RE AIMING FOR 50 APPS, AND THIS IS JUST THE START.
+        </p>
+        <span class="end-pill ep-one">Direct APKs</span>
+        <span class="end-pill ep-two">Free forever</span>
+        <span class="end-pill ep-three">More shipping</span>
+        <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="cta-btn cta-large">
+          <span class="cta-hover-fill" aria-hidden="true"></span>
+          <span class="cta-text">See all repositories</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12L12 4M6 4h6v6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. WHAT I BUILD (WINDING ORANGE PATH) -->
+    <section id="services" class="section-services">
+      <div class="services-header">
+        <span class="eyebrow eyebrow-corner">What I build</span>
+        <div class="dual-heading">
+          <h2 class="section-heading">THIS IS MY<br />THING</h2>
+          <div class="section-heading shadow-layer" aria-hidden="true">THIS IS MY<br />THING</div>
+        </div>
+      </div>
+
+      <div class="services-stage">
+        <svg class="services-path" viewBox="0 0 1200 1320" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 1050 20 C 820 120, 260 120, 260 280 C 260 440, 960 400, 960 560 C 960 740, 220 690, 220 880 C 220 1060, 980 1000, 920 1280" stroke="#FF5400" stroke-opacity="0.22" stroke-width="18" stroke-linecap="round" />
+          <path id="services-path-active" d="M 1050 20 C 820 120, 260 120, 260 280 C 260 440, 960 400, 960 560 C 960 740, 220 690, 220 880 C 220 1060, 980 1000, 920 1280" stroke="#FF5400" stroke-width="18" stroke-linecap="round" />
+        </svg>
+
+        <div class="services-layers">
+          <div class="service-item s-right">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#161210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="18" y="8" width="28" height="48" rx="6" fill="#FF5400" />
+                <rect x="22" y="14" width="20" height="32" rx="2" fill="#FDF8F5" />
+                <circle cx="32" cy="51" r="2" fill="#FDF8F5" stroke="none" />
+              </svg>
+            </span>
+            <h3 class="service-title">ANDROID APPS</h3>
+            <p class="service-bubble">Standalone APKs you tap once and install directly—no Play Store gates.</p>
+          </div>
+
+          <div class="service-item s-left">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#161210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="14" width="44" height="30" rx="4" fill="#FDF8F5" />
+                <path d="M6 48h52l-4 6H10l-4-6z" fill="#FF5400" />
+                <path d="M22 26l6 5-6 5M33 36h9" />
+              </svg>
+            </span>
+            <h3 class="service-title">WINDOWS &amp; LINUX</h3>
+            <p class="service-bubble">Clean .exe installers, portable zips, and Linux AppImages built to stay fast.</p>
+          </div>
+
+          <div class="service-item s-right">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#161210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 8l20 8v15c0 13-8.5 21.5-20 25-11.5-3.5-20-12-20-25V16l20-8z" fill="#FF5400" />
+                <circle cx="32" cy="30" r="6" fill="#FDF8F5" />
+                <path d="M32 36v7" stroke="#FDF8F5" />
+              </svg>
+            </span>
+            <h3 class="service-title">SECURITY &amp; CTF</h3>
+            <p class="service-bubble">Vulnerable VM labs, nested challenges, and practical walkthrough guides.</p>
+          </div>
+
+          <div class="service-item s-left">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#161210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="20" fill="#FDF8F5" />
+                <circle cx="32" cy="32" r="9" fill="#FF5400" />
+                <path d="M12 32h40M32 12v40" />
+              </svg>
+            </span>
+            <h3 class="service-title">TOOLS &amp; DATA</h3>
+            <p class="service-bubble">Scrapers, AI vision scripts, and clean datasets built to save hours.</p>
+          </div>
+
+          <div class="service-item s-right">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#161210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 20L10 32l12 12M42 20l12 12-12 12" stroke="#FF5400" stroke-width="5" />
+                <path d="M36 14L28 50" stroke-width="4" />
+              </svg>
+            </span>
+            <h3 class="service-title">OPEN SOURCE</h3>
+            <p class="service-bubble">Hosted transparently on GitHub with direct release links and zero trackers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORANGE CARD DECK (HOW DOWNLOADS WORK) -->
+    <section id="how" class="section-deck">
+      <div class="deck-header">
+        <span class="eyebrow eyebrow-corner">How it works</span>
+        <div class="dual-heading">
+          <h2 class="section-heading">SIMPLE,<br />FAST, DIRECT</h2>
+          <div class="section-heading shadow-layer" aria-hidden="true">SIMPLE,<br />FAST, DIRECT</div>
+        </div>
+      </div>
+
+      <div class="deck-shell" id="deck-shell" role="button" tabindex="0" aria-label="Click to flip to the next card">
+        <div class="deck-stack" id="deck-stack">
+          <article class="deck-card">
+            <h3 class="deck-title">Every app lives on GitHub Releases, never inside bloated stores.</h3>
+            <p class="deck-copy">Each release ships with clean platform binaries—up to 2 GB per file—with direct CDN speed, transparent version tags, and live download counts.</p>
+            <div class="deck-foot">
+              <div class="deck-badge">01</div>
+              <div>
+                <div class="deck-label">GitHub Releases CDN</div>
+                <div class="deck-sub">Tap to see next card →</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="deck-card">
+            <h3 class="deck-title">Built primarily for Android, plus Windows &amp; Linux builds.</h3>
+            <p class="deck-copy">When you open a release modal, your operating system is highlighted automatically so you grab the right .apk, .exe, or .AppImage on the first tap.</p>
+            <div class="deck-foot">
+              <div class="deck-badge">02</div>
+              <div>
+                <div class="deck-label">Cross-Platform First</div>
+                <div class="deck-sub">Tap to see next card →</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="deck-card">
+            <h3 class="deck-title">Target is 50 focused apps under one roof.</h3>
+            <p class="deck-copy">Starting with the first 5 releases and scaling up cleanly via a single JSON manifest. Every app gets its own tag so versions never collide.</p>
+            <div class="deck-foot">
+              <div class="deck-badge">03</div>
+              <div>
+                <div class="deck-label">50-App Roadmap</div>
+                <div class="deck-sub">Tap to see next card →</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="deck-card">
+            <h3 class="deck-title">Zero tracking, zero popups, zero paywall games.</h3>
+            <p class="deck-copy">No account creation, no email capture, no surprise redirects. Just open the site, pick what you want, download, and use it.</p>
+            <div class="deck-foot">
+              <div class="deck-badge">04</div>
+              <div>
+                <div class="deck-label">Direct &amp; Clean</div>
+                <div class="deck-sub">Tap to see next card →</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="deck-dots" id="deck-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ CHAT-BUBBLE ACCORDION -->
+    <section id="faq" class="section-faq">
+      <div class="faq-left">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2 class="section-heading faq-heading">THINGS YOU<br />MIGHT ASK</h2>
+        <div class="faq-cat-wrap">
+          <img src="assets/faq-cat.png" alt="Sleeping black and white cat with an orange arrow" class="faq-cat" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="faq-right">
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="question-bubble" aria-expanded="true">
+              How do I install an Android APK from here?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Download the .apk file and tap it in your browser or file manager. If Android asks, turn on <strong>Install unknown apps</strong> for that browser—it’s standard for direct downloads outside Play Store.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
+              Why does Windows show a SmartScreen warning?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Unsigned indie .exe builds trigger Windows SmartScreen by default until they gain reputation. Click <strong>More info → Run anyway</strong> if you grabbed the file directly from this site’s GitHub release.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
+              How do I run Linux AppImage downloads?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Make it executable once with <code>chmod +x app.AppImage</code> and launch it with <code>./app.AppImage</code>. No package manager required.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
+              Are all the apps free to use?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Yes. Everything published here downloads directly from GitHub Releases without signups or ads. Source code is linked on each card whenever the repo is public.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
+              Where are the other 45 apps?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Shipping them in waves. The first 5 are rolling out now, and this hub is wired to scale effortlessly to 50+ releases across Android, Windows, and Linux.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
+              How can I report a bug or suggest an app?
+            </button>
+            <div class="answer-row">
+              <div class="answer-bubble">
+                Open an issue on the corresponding GitHub repo or hit <strong>Let’s Talk</strong> at the top to reach me directly by email.
+              </div>
+              <div class="faq-avatar" aria-hidden="true">NM</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <div class="footer-mark">nabeel<span class="accent-dot">.</span></div>
-    <div class="footer-links">
-      <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener">Source</a>
+  <!-- 8. FULL-BLEED ORANGE FOOTER -->
+  <footer class="footer">
+    <svg class="footer-bg-texture" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-120 180 C 160 20, 320 420, 560 260 C 800 100, 740 520, 1080 320 C 1320 180, 1460 400, 1580 280" stroke="rgba(255,255,255,0.12)" stroke-width="26" stroke-linecap="round" />
+      <path d="M-60 620 C 260 440, 440 760, 780 540 C 1060 360, 1180 680, 1520 560" stroke="rgba(255,255,255,0.1)" stroke-width="20" stroke-linecap="round" />
+    </svg>
+    <div class="footer-gradient" aria-hidden="true"></div>
+
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-top-left">
+          <h2 class="footer-heading">Okay, that’s<br />enough<br />website</h2>
+          <button type="button" class="cta-btn" data-open-contact>
+            <span class="cta-hover-fill" aria-hidden="true"></span>
+            <span class="cta-text">Let's Talk</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12L12 4M6 4h6v6" />
+              </svg>
+            </span>
+          </button>
+          <div class="footer-email-block">
+            <span class="footer-label">Email me</span>
+            <a href="mailto:nabeelmusthafaofficial@gmail.com" class="footer-link">nabeelmusthafaofficial@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="footer-top-right">
+          <div class="footer-cols">
+            <div>
+              <span class="footer-label">Main Menu</span>
+              <a href="#work" class="footer-link">Work &amp; Apps</a>
+              <a href="#about" class="footer-link">About</a>
+              <a href="#faq" class="footer-link">FAQ</a>
+            </div>
+            <div>
+              <span class="footer-label">Links</span>
+              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
+              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link">Releases ↗</a>
+              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link">Source ↗</a>
+            </div>
+          </div>
+          <div class="footer-meta-row">
+            <span>Made with focus.<br />Shipped directly.</span>
+            <span>Kerala, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
+        <div class="footer-giant-word" aria-hidden="true">NABEEL</div>
+      </div>
     </div>
   </footer>
 
+  <!-- Contact Overlay Modal -->
+  <div class="contact-overlay" id="contact-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="contact-topbar">
+      <span class="contact-logo">NABEEL</span>
+      <button type="button" class="close-circle" id="contact-close" aria-label="Close contact overlay">✕</button>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 id="contact-title" class="contact-heading">
+          WANT TO<br />BUILD<br />SOMETHING<br />NEW?
+        </h2>
+        <p class="contact-sub">or just say hello!</p>
+      </div>
+      <div class="contact-right">
+        <div>
+          <span class="contact-label">Inquiries &amp; feedback</span>
+          <a href="mailto:nabeelmusthafaofficial@gmail.com" class="contact-email">nabeelmusthafaofficial@gmail.com</a>
+        </div>
+        <div>
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="contact-email">@nabeelmusthafawork ↗</a>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="social-pill">Repositories</a>
+          <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="social-pill">Releases</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App / Repo Download Modal -->
   <dialog id="app-modal" class="modal" aria-labelledby="modal-title">
     <div class="modal-body">
       <div class="modal-top">
         <div>
           <h3 id="modal-title"></h3>
-          <p id="modal-meta" class="mono muted"></p>
+          <p id="modal-meta" class="modal-meta"></p>
         </div>
-        <button type="button" id="modal-close" class="close-btn" aria-label="Close">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
-          </svg>
-        </button>
+        <button type="button" id="modal-close" class="close-circle small" aria-label="Close">✕</button>
       </div>
-
       <p id="modal-desc" class="modal-desc"></p>
       <div id="modal-downloads" class="modal-downloads"></div>
-
-      <details class="install-note">
-        <summary>Install help</summary>
+      <details class="install-help">
+        <summary>Install help (Android / Windows / Linux)</summary>
         <ul>
           <li><strong>Android (.apk)</strong> — Open the file and allow installs from your browser when prompted.</li>
-          <li><strong>Windows (.exe / .msi)</strong> — If SmartScreen appears, choose More info then Run anyway.</li>
+          <li><strong>Windows (.exe / .msi)</strong> — If SmartScreen pops up, choose More info → Run anyway.</li>
           <li><strong>Linux (.AppImage)</strong> — Run <code>chmod +x file.AppImage &amp;&amp; ./file.AppImage</code>.</li>
         </ul>
       </details>
-
       <div id="modal-links" class="modal-links"></div>
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
