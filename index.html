@@ -6,26 +6,50 @@
   <title>Nabeel Musthafa — Apps &amp; Open Source</title>
   <meta name="description" content="Direct Android, Windows, and Linux apps plus open-source GitHub repositories by Nabeel Musthafa." />
   <meta name="theme-color" content="#FAE3E2" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5400'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,sans-serif' font-size='38' fill='%23F8EEE8'%3EN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Quick Curtain Preloader (sweeps away fast!) -->
+  <!-- Dual-Stroke SVG Curtain Loader (Two26-style) -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-band"></div>
-    <div class="loader-word">NABEEL</div>
+    <svg class="loader-bg-svg" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path id="loader-orange" d="M1500 0C687.437 32.0206 767.477 1069.1 0 1093" stroke="#FF5400" stroke-width="3000" stroke-linecap="round" />
+      <path id="loader-pink" d="M0 0C812.563 32.0206 732.523 1069.1 1500 1093" stroke="#F9E2E1" stroke-width="3000" stroke-linecap="round" />
+    </svg>
+    <div class="loader-word" id="loader-word">NABEEL</div>
   </div>
 
   <!-- Fixed Floating Header -->
   <header class="header">
     <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-left">
-        <a href="#apps" class="nav-pill">Apps</a>
-        <a href="#repos" class="nav-pill">Repos</a>
-        <a href="#about" class="nav-pill">About</a>
-        <a href="#faq" class="nav-pill">FAQ</a>
+        <a href="#apps" class="nav-pill">
+          <svg class="pill-scribble" viewBox="0 0 75 36" fill="none" aria-hidden="true">
+            <path d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753" stroke="#FF5400" stroke-width="24" stroke-linecap="round" />
+          </svg>
+          <span>Apps</span>
+        </a>
+        <a href="#repos" class="nav-pill">
+          <svg class="pill-scribble" viewBox="0 0 75 36" fill="none" aria-hidden="true">
+            <path d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753" stroke="#FF5400" stroke-width="24" stroke-linecap="round" />
+          </svg>
+          <span>Repos</span>
+        </a>
+        <a href="#about" class="nav-pill">
+          <svg class="pill-scribble" viewBox="0 0 75 36" fill="none" aria-hidden="true">
+            <path d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753" stroke="#FF5400" stroke-width="24" stroke-linecap="round" />
+          </svg>
+          <span>About</span>
+        </a>
+        <a href="#faq" class="nav-pill">
+          <svg class="pill-scribble" viewBox="0 0 75 36" fill="none" aria-hidden="true">
+            <path d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753" stroke="#FF5400" stroke-width="24" stroke-linecap="round" />
+          </svg>
+          <span>FAQ</span>
+        </a>
       </div>
 
       <a href="#top" class="nav-logo" aria-label="Nabeel Musthafa home">NABEEL</a>
@@ -45,7 +69,7 @@
           </span>
         </button>
         <button type="button" class="ham-btn" id="ham-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff5400" stroke-width="2.4" stroke-linecap="round">
+          <svg class="ham-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff5400" stroke-width="2.6" stroke-linecap="round">
             <path class="ham-top" d="M4 8h16" />
             <path class="ham-btm" d="M4 16h16" />
           </svg>
@@ -75,51 +99,51 @@
     </button>
   </div>
 
-  <main id="top">
+  <!-- Main page scroll wrapper driven by Lenis -->
+  <main id="top" class="page">
     <!-- 1. HERO -->
     <section class="section-hero">
       <div class="hero-loop hero-loop-left" aria-hidden="true">
-        <svg viewBox="0 0 280 560" fill="none">
-          <path class="draw-stroke" d="M-40 40 C 120 80, 220 200, 120 300 C 20 400, -30 220, 110 210 C 240 200, 210 430, -30 510" stroke="#FF5400" stroke-width="22" stroke-linecap="round" />
+        <svg viewBox="0 0 229 599" fill="none">
+          <path class="hero-draw" d="M33.502 584.112C104.502 557.112 147.911 474.964 143.002 393.612C139.502 335.612 106.002 281.612 59.0025 252.612C7.82072 221.032 -4.20053 385.572 52.5031 405.612C140.218 436.612 225.002 369.112 212.002 252.612C208.376 220.111 192.539 178.612 152.002 121.612C117.866 73.6124 42.0029 11.6124 42.0029 11.6124" stroke="#FF5400" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
       <div class="hero-loop hero-loop-right" aria-hidden="true">
-        <svg viewBox="0 0 280 560" fill="none">
-          <path class="draw-stroke" d="M320 60 C 140 100, 40 220, 160 310 C 260 385, 290 190, 130 220 C 0 245, 70 420, 320 490" stroke="#FF5400" stroke-width="22" stroke-linecap="round" />
+        <svg viewBox="0 0 354 487" fill="none">
+          <path class="hero-draw" d="M250.687 12.2982C192.69 52.7982 114.69 199.814 245.687 315.798C376.684 431.783 364.19 140.889 235.187 83.2982C153.19 46.6926 54.8365 106.798 30.1893 172.298C-59.5565 410.798 277.687 471.798 277.687 471.798" stroke="#FF5400" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
 
       <div class="hero-headline-wrap">
-        <h1 class="hero-h1">
-          <span class="h1-mask"><span class="h1-line">APPS THAT</span></span>
-          <span class="h1-mask"><span class="h1-line">ACTUALLY SHIP</span></span>
-        </h1>
-        <span class="hero-pill pill-one">Android · Win · Linux</span>
-        <span class="hero-pill pill-two">Independent builder</span>
-        <span class="hero-pill pill-three">No funny business</span>
+        <h1 class="hero-h1" id="hero-h1">APPS THAT<br />ACTUALLY SHIP</h1>
+        <span class="hero-pill pill-one"><span class="hero-pill-text">Android · Win · Linux</span></span>
+        <span class="hero-pill pill-two"><span class="hero-pill-text">Independent builder</span></span>
+        <span class="hero-pill pill-three"><span class="hero-pill-text">No funny business</span></span>
       </div>
 
       <div class="hero-art-wrap">
         <img src="assets/hero-characters.png" alt="Illustrated characters carrying APPS and device signs with two cats" class="hero-art" />
       </div>
 
-      <!-- Curved Orange Marquee Ribbon -->
-      <div class="hero-marquee" aria-hidden="true">
-        <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice">
+      <!-- Curved Orange Marquee Ribbon (Exact Two26 Geometry) -->
+      <div class="hero-marquee" id="hero-marquee" aria-hidden="true">
+        <svg viewBox="0 -40 1440 360" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <path id="marqueeCurve" d="M -80,210 Q 800,15 1680,210" />
+            <path id="hero-marquee-curve" d="M-60 235C220 155 480 120 720 115C960 110 1220 145 1500 225 L 5000 1150" />
           </defs>
-          <path id="marqueeRibbon" d="M -80,210 Q 800,15 1680,210" stroke="#FF5400" stroke-width="88" fill="none" stroke-linecap="round" />
+          <path id="hero-marquee-bg" d="M-60 235C220 155 480 120 720 115C960 110 1220 145 1500 225" stroke="#FF5400" stroke-width="102" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           <text class="marquee-text" dy="18">
-            <textPath href="#marqueeCurve" id="marquee-textpath" startOffset="0%">
-              DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •  DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  •  OPEN SOURCE  •
+            <textPath href="#hero-marquee-curve" id="hero-marquee-textpath" startOffset="0%">
+              <tspan id="marquee-unit">DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
+              <tspan>DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
+              <tspan>DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
             </textPath>
           </text>
         </svg>
       </div>
     </section>
 
-    <!-- 2. ABOUT MANIFESTO -->
+    <!-- 2. PINNED KINETIC ABOUT MANIFESTO -->
     <section id="about" class="section-about">
       <div class="about-inner">
         <p class="eyebrow">A bit about me</p>
@@ -132,25 +156,19 @@
       </div>
     </section>
 
-    <!-- 3. VELOCITY-REACTIVE SHOWCASE STRIP -->
-    <section class="section-showcase" aria-label="Visual showcase">
-      <div class="showcase-track" id="showcase-track">
-        <div class="showcase-slide"><img src="assets/app-ember.svg" alt="Ember music player poster" /></div>
-        <div class="showcase-slide"><img src="assets/app-instaguard.svg" alt="InstaGuard focus blocker poster" /></div>
-        <div class="showcase-slide"><img src="assets/app-pureguard.svg" alt="PureGuard DNS guard poster" /></div>
-        <div class="showcase-slide"><img src="assets/app-softear.svg" alt="SoftEar acoustic comfort poster" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-vault.jpg" alt="CTF vault labs poster" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-vision.jpg" alt="AI vision tools poster" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-tools.jpg" alt="Desktop tools poster" loading="lazy" /></div>
-        <div class="showcase-slide"><img src="assets/showcase-filesync.jpg" alt="File synchronization poster" loading="lazy" /></div>
+    <!-- 3. CONTEXTUAL LIVE INDEX REEL (Velocity-Reactive & Clickable!) -->
+    <section class="section-showcase" id="showcase" aria-label="Quick index of apps and repos">
+      <div class="showcase-head">
+        <span class="eyebrow">Quick reel · tap anything to jump in</span>
       </div>
+      <div class="showcase-track" id="showcase-track"></div>
     </section>
 
     <!-- 4. DEDICATED APPS & SOFTWARE SECTION -->
     <section id="apps" class="section-apps">
       <div class="projects-header">
         <span class="eyebrow eyebrow-corner">Direct downloads · <span id="apps-count">00</span> live</span>
-        <div class="dual-heading">
+        <div class="dual-heading" data-magnetic-heading>
           <h2 class="section-heading">APPS &amp;<br />SOFTWARE</h2>
           <div class="section-heading shadow-layer" aria-hidden="true">APPS &amp;<br />SOFTWARE</div>
         </div>
@@ -174,13 +192,11 @@
 
       <div class="projects-grid" id="apps-grid" aria-live="polite"></div>
 
-      <div class="projects-end">
-        <p class="projects-end-para">
-          FOUR LIVE TODAY. AIMING FOR FIFTY.
-        </p>
-        <span class="end-pill ep-one">Direct APKs</span>
-        <span class="end-pill ep-two">Free forever</span>
-        <span class="end-pill ep-three">More shipping</span>
+      <div class="projects-end" id="projects-end">
+        <p class="projects-end-para">FOUR LIVE TODAY.<br />AIMING FOR FIFTY.</p>
+        <span class="end-pill ep-one"><span class="end-pill-text">Direct APKs</span></span>
+        <span class="end-pill ep-two"><span class="end-pill-text">Free forever</span></span>
+        <span class="end-pill ep-three"><span class="end-pill-text">More shipping</span></span>
         <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="cta-btn cta-large">
           <span class="cta-hover-fill" aria-hidden="true"></span>
           <span class="cta-text">All GitHub Releases</span>
@@ -198,7 +214,7 @@
       <div class="repos-shell">
         <div class="projects-header">
           <span class="eyebrow eyebrow-corner">GitHub · <span id="repos-count">—</span> public repos</span>
-          <div class="dual-heading">
+          <div class="dual-heading" data-magnetic-heading>
             <h2 class="section-heading">OPEN SOURCE<br />REPOS</h2>
             <div class="section-heading shadow-layer" aria-hidden="true">OPEN SOURCE<br />REPOS</div>
           </div>
@@ -233,20 +249,20 @@
       </div>
     </section>
 
-    <!-- 6. WHAT I BUILD (WINDING ORANGE PATH) -->
+    <!-- 6. WHAT I BUILD (EXACT TWO26 WINDING ORANGE PATH) -->
     <section id="services" class="section-services">
       <div class="services-header">
         <span class="eyebrow eyebrow-corner">What I build</span>
-        <div class="dual-heading">
+        <div class="dual-heading" data-magnetic-heading>
           <h2 class="section-heading">THIS IS MY<br />THING</h2>
           <div class="section-heading shadow-layer" aria-hidden="true">THIS IS MY<br />THING</div>
         </div>
       </div>
 
       <div class="services-stage">
-        <svg class="services-path" viewBox="0 0 1200 1320" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 1050 20 C 820 120, 260 120, 260 280 C 260 440, 960 400, 960 560 C 960 740, 220 690, 220 880 C 220 1060, 980 1000, 920 1280" stroke="#FF5400" stroke-opacity="0.22" stroke-width="18" stroke-linecap="round" />
-          <path id="services-path-active" d="M 1050 20 C 820 120, 260 120, 260 280 C 260 440, 960 400, 960 560 C 960 740, 220 690, 220 880 C 220 1060, 980 1000, 920 1280" stroke="#FF5400" stroke-width="18" stroke-linecap="round" />
+        <svg class="services-path services-path-desktop" viewBox="0 0 1616 2187" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M1601 15C1241.24 56.6913 1025.14 308.977 1139.71 377.393C1191.45 408.29 1240.74 339.444 1181.39 282.059C1075.45 179.627 937.582 215.243 741.458 298.287C701.638 315.147 622.383 350.59 552.298 410.201C487.298 465.486 487.725 549.018 534.765 563.77C581.804 578.523 632.714 579.634 681.058 587.392C729.731 595.202 767.011 617.17 797.836 657.756C833.766 705.065 838.864 772.034 862.127 825.767C890.491 891.283 966.341 911.2 1033.5 915.638C1130.56 922.052 1195.74 891.215 1286.16 899.069C1347.7 904.414 1457.75 932.208 1466.92 1059.42C1477.81 1210.68 1340.4 1252.99 1221.76 1286.05C1118.2 1314.91 997.775 1397.54 862.127 1334.5C757.468 1285.86 666.411 1293.34 650.401 1384.21C634.391 1475.07 710.968 1532.13 837.283 1542.81C963.598 1553.5 1146.44 1534.93 1181.39 1676C1226.53 1858.21 954.075 1839.5 797.836 1839.5C661.891 1839.5 422.283 1807.72 385.5 1700C340.427 1568 635.939 1584.37 465.5 1917C414.516 2016.5 310 2165.31 15 2165.31" stroke="#FF5400" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="services-path-active" d="M1601 15C1241.24 56.6913 1025.14 308.977 1139.71 377.393C1191.45 408.29 1240.74 339.444 1181.39 282.059C1075.45 179.627 937.582 215.243 741.458 298.287C701.638 315.147 622.383 350.59 552.298 410.201C487.298 465.486 487.725 549.018 534.765 563.77C581.804 578.523 632.714 579.634 681.058 587.392C729.731 595.202 767.011 617.17 797.836 657.756C833.766 705.065 838.864 772.034 862.127 825.767C890.491 891.283 966.341 911.2 1033.5 915.638C1130.56 922.052 1195.74 891.215 1286.16 899.069C1347.7 904.414 1457.75 932.208 1466.92 1059.42C1477.81 1210.68 1340.4 1252.99 1221.76 1286.05C1118.2 1314.91 997.775 1397.54 862.127 1334.5C757.468 1285.86 666.411 1293.34 650.401 1384.21C634.391 1475.07 710.968 1532.13 837.283 1542.81C963.598 1553.5 1146.44 1534.93 1181.39 1676C1226.53 1858.21 954.075 1839.5 797.836 1839.5C661.891 1839.5 422.283 1807.72 385.5 1700C340.427 1568 635.939 1584.37 465.5 1917C414.516 2016.5 310 2165.31 15 2165.31" stroke="#FF5400" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
 
         <div class="services-layers">
@@ -312,18 +328,22 @@
       </div>
     </section>
 
-    <!-- 7. ORANGE CARD DECK (HOW DOWNLOADS WORK) -->
+    <!-- 7. ORANGE CARD DECK (TWO26 ROTATION + TOP/BOTTOM FLIP + QUICKTO CURSOR) -->
     <section id="how" class="section-deck">
       <div class="deck-header">
         <span class="eyebrow eyebrow-corner">How it works</span>
-        <div class="dual-heading">
+        <div class="dual-heading" data-magnetic-heading>
           <h2 class="section-heading">SIMPLE,<br />FAST, DIRECT</h2>
           <div class="section-heading shadow-layer" aria-hidden="true">SIMPLE,<br />FAST, DIRECT</div>
         </div>
       </div>
 
-      <div class="deck-shell" id="deck-shell" role="button" tabindex="0" aria-label="Click to flip to the next card">
-        <div class="deck-cursor" id="deck-cursor" aria-hidden="true">NEXT →</div>
+      <div class="deck-shell" id="deck-shell" role="button" tabindex="0" aria-label="Click top half for next card, bottom half for previous card">
+        <div class="deck-cursor" id="deck-cursor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </div>
         <div class="deck-stack" id="deck-stack">
           <article class="deck-card">
             <h3 class="deck-title">Every app lives on GitHub Releases, never inside bloated stores.</h3>
@@ -332,7 +352,7 @@
               <div class="deck-badge">01</div>
               <div>
                 <div class="deck-label">GitHub Releases CDN</div>
-                <div class="deck-sub">Click anywhere to toss this card →</div>
+                <div class="deck-sub">Click top for next · bottom for prev</div>
               </div>
             </div>
           </article>
@@ -344,7 +364,7 @@
               <div class="deck-badge">02</div>
               <div>
                 <div class="deck-label">Cross-Platform First</div>
-                <div class="deck-sub">Click anywhere to toss this card →</div>
+                <div class="deck-sub">Click top for next · bottom for prev</div>
               </div>
             </div>
           </article>
@@ -356,7 +376,7 @@
               <div class="deck-badge">03</div>
               <div>
                 <div class="deck-label">50-App Roadmap</div>
-                <div class="deck-sub">Click anywhere to toss this card →</div>
+                <div class="deck-sub">Click top for next · bottom for prev</div>
               </div>
             </div>
           </article>
@@ -368,7 +388,7 @@
               <div class="deck-badge">04</div>
               <div>
                 <div class="deck-label">Direct &amp; Clean</div>
-                <div class="deck-sub">Click anywhere to toss this card →</div>
+                <div class="deck-sub">Click top for next · bottom for prev</div>
               </div>
             </div>
           </article>
@@ -378,7 +398,7 @@
       </div>
     </section>
 
-    <!-- 8. FAQ CHAT-BUBBLE ACCORDION -->
+    <!-- 8. FAQ CHAT-BUBBLE ACCORDION (EXACT TWO26 WIDTH MORPH!) -->
     <section id="faq" class="section-faq">
       <div class="faq-left">
         <p class="eyebrow">Frequently asked questions</p>
@@ -390,13 +410,13 @@
 
       <div class="faq-right">
         <div class="faq-list" id="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="question-bubble" aria-expanded="true">
+          <div class="faq-item">
+            <button type="button" class="question-bubble" aria-expanded="false">
               How do I install an Android APK from here?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Download the .apk file and tap it in your browser or file manager. If Android asks, turn on <strong>Install unknown apps</strong> for that browser—it’s standard for direct downloads outside Play Store.
+                <div class="faq-answer-text">Download the .apk file and tap it in your browser or file manager. If Android asks, turn on <strong>Install unknown apps</strong> for that browser—it’s standard for direct downloads outside Play Store.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -406,9 +426,9 @@
             <button type="button" class="question-bubble" aria-expanded="false">
               Why does Windows show a SmartScreen warning?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Unsigned indie .exe builds trigger Windows SmartScreen by default until they gain reputation. Click <strong>More info → Run anyway</strong> if you grabbed the file directly from this site’s GitHub release.
+                <div class="faq-answer-text">Unsigned indie .exe builds trigger Windows SmartScreen by default until they gain reputation. Click <strong>More info → Run anyway</strong> if you grabbed the file directly from this site’s GitHub release.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -418,9 +438,9 @@
             <button type="button" class="question-bubble" aria-expanded="false">
               How do I run Linux AppImage downloads?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Make it executable once with <code>chmod +x app.AppImage</code> and launch it with <code>./app.AppImage</code>. No package manager required.
+                <div class="faq-answer-text">Make it executable once with <code>chmod +x app.AppImage</code> and launch it with <code>./app.AppImage</code>. No package manager required.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -430,9 +450,9 @@
             <button type="button" class="question-bubble" aria-expanded="false">
               Are all the apps free to use?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Yes. Everything published here downloads directly from GitHub Releases without signups or ads. Source code is linked on each card whenever the repo is public.
+                <div class="faq-answer-text">Yes. Everything published here downloads directly from GitHub Releases without signups or ads. Source code is linked on each card whenever the repo is public.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -442,9 +462,9 @@
             <button type="button" class="question-bubble" aria-expanded="false">
               Where are the other apps?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Shipping them in waves. The first 4 Android apps are live right now—Ember, InstaGuard, PureGuard, and SoftEar—and this hub is wired to scale effortlessly to 50+ releases across Android, Windows, and Linux.
+                <div class="faq-answer-text">Shipping them in waves. The first 4 Android apps are live right now—Ember, InstaGuard, PureGuard, and SoftEar—and this hub is wired to scale effortlessly to 50+ releases across Android, Windows, and Linux.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -454,9 +474,9 @@
             <button type="button" class="question-bubble" aria-expanded="false">
               How can I report a bug or suggest an app?
             </button>
-            <div class="answer-row">
+            <div class="faq-btm">
               <div class="answer-bubble">
-                Open an issue on the corresponding GitHub repo or hit <strong>Let’s Talk</strong> at the top to reach me directly by email.
+                <div class="faq-answer-text">Open an issue on the corresponding GitHub repo or hit <strong>Let’s Talk</strong> at the top to reach me directly by email.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -464,90 +484,93 @@
         </div>
       </div>
     </section>
+
+    <!-- 9. FULL-BLEED ORANGE FOOTER -->
+    <footer class="footer">
+      <svg class="footer-bg-texture" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-120 180 C 160 20, 320 420, 560 260 C 800 100, 740 520, 1080 320 C 1320 180, 1460 400, 1580 280" stroke="rgba(255,255,255,0.12)" stroke-width="26" stroke-linecap="round" />
+        <path d="M-60 620 C 260 440, 440 760, 780 540 C 1060 360, 1180 680, 1520 560" stroke="rgba(255,255,255,0.1)" stroke-width="20" stroke-linecap="round" />
+      </svg>
+      <div class="footer-gradient" aria-hidden="true"></div>
+
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-top-left">
+            <h2 class="footer-heading">Okay, that’s<br />enough<br />website</h2>
+            <button type="button" class="cta-btn" data-open-contact>
+              <span class="cta-hover-fill" aria-hidden="true"></span>
+              <span class="cta-text">Let's Talk</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12L12 4M6 4h6v6" />
+                </svg>
+              </span>
+            </button>
+            <div class="footer-email-block">
+              <span class="footer-label">Email me</span>
+              <a href="mailto:nabeelmusthafaofficial@gmail.com" class="footer-link char-bounce">nabeelmusthafaofficial@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="footer-top-right">
+            <div class="footer-cols">
+              <div>
+                <span class="footer-label">Main Menu</span>
+                <a href="#apps" class="footer-link char-bounce">Apps &amp; Software</a>
+                <a href="#repos" class="footer-link char-bounce">GitHub Repos</a>
+                <a href="#about" class="footer-link char-bounce">About</a>
+                <a href="#faq" class="footer-link char-bounce">FAQ</a>
+              </div>
+              <div>
+                <span class="footer-label">Links</span>
+                <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link char-bounce">GitHub ↗</a>
+                <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link char-bounce">Releases ↗</a>
+                <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link char-bounce">Source ↗</a>
+              </div>
+            </div>
+            <div class="footer-meta-row">
+              <span>Made with focus.<br />Shipped directly.</span>
+              <span>Kerala, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
+          <div class="footer-giant-word" id="footer-giant-word" aria-hidden="true">NABEEL</div>
+        </div>
+      </div>
+    </footer>
   </main>
 
-  <!-- 9. FULL-BLEED ORANGE FOOTER -->
-  <footer class="footer">
-    <svg class="footer-bg-texture" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-120 180 C 160 20, 320 420, 560 260 C 800 100, 740 520, 1080 320 C 1320 180, 1460 400, 1580 280" stroke="rgba(255,255,255,0.12)" stroke-width="26" stroke-linecap="round" />
-      <path d="M-60 620 C 260 440, 440 760, 780 540 C 1060 360, 1180 680, 1520 560" stroke="rgba(255,255,255,0.1)" stroke-width="20" stroke-linecap="round" />
-    </svg>
-    <div class="footer-gradient" aria-hidden="true"></div>
-
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-top-left">
-          <h2 class="footer-heading">Okay, that’s<br />enough<br />website</h2>
-          <button type="button" class="cta-btn" data-open-contact>
-            <span class="cta-hover-fill" aria-hidden="true"></span>
-            <span class="cta-text">Let's Talk</span>
-            <span class="cta-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 12L12 4M6 4h6v6" />
-              </svg>
-            </span>
-          </button>
-          <div class="footer-email-block">
-            <span class="footer-label">Email me</span>
-            <a href="mailto:nabeelmusthafaofficial@gmail.com" class="footer-link bouncy-link">nabeelmusthafaofficial@gmail.com</a>
-          </div>
-        </div>
-
-        <div class="footer-top-right">
-          <div class="footer-cols">
-            <div>
-              <span class="footer-label">Main Menu</span>
-              <a href="#apps" class="footer-link bouncy-link">Apps &amp; Software</a>
-              <a href="#repos" class="footer-link bouncy-link">GitHub Repos</a>
-              <a href="#about" class="footer-link bouncy-link">About</a>
-              <a href="#faq" class="footer-link bouncy-link">FAQ</a>
-            </div>
-            <div>
-              <span class="footer-label">Links</span>
-              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link bouncy-link">GitHub ↗</a>
-              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link bouncy-link">Releases ↗</a>
-              <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link bouncy-link">Source ↗</a>
-            </div>
-          </div>
-          <div class="footer-meta-row">
-            <span>Made with focus.<br />Shipped directly.</span>
-            <span>Kerala, India</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
-        <div class="footer-giant-word" id="footer-giant-word" aria-hidden="true">NABEEL</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Contact Overlay Modal -->
+  <!-- Full-Screen Orange SVG Wipe Contact Overlay (Exact Two26 Wipe!) -->
   <div class="contact-overlay" id="contact-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-    <div class="contact-topbar">
-      <span class="contact-logo">NABEEL</span>
-      <button type="button" class="close-circle" id="contact-close" aria-label="Close contact overlay">✕</button>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-left">
-        <h2 id="contact-title" class="contact-heading">
-          WANT TO<br />BUILD<br />SOMETHING<br />NEW?
-        </h2>
-        <p class="contact-sub">or just say hello!</p>
+    <svg class="contact-wipe-svg" viewBox="0 0 998 901" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <path id="contact-wipe-path" d="M372.5 886C372.5 886 879.181 886 855 766.5C801.982 504.5 19.5 1042.52 19.5 646.5C19.5 316.5 952.535 583.56 978 318.5C1000 89.5 193.6 431.263 111 221C34.6544 26.6589 565 19 565 19" stroke="#FF5400" stroke-width="0" stroke-linecap="round" />
+    </svg>
+    <div class="contact-content">
+      <div class="contact-topbar">
+        <span class="contact-logo" id="contact-logo">NABEEL</span>
+        <button type="button" class="close-circle" id="contact-close" aria-label="Close contact overlay">✕</button>
       </div>
-      <div class="contact-right">
-        <div>
-          <span class="contact-label">Inquiries &amp; feedback</span>
-          <a href="mailto:nabeelmusthafaofficial@gmail.com" class="contact-email">nabeelmusthafaofficial@gmail.com</a>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2 id="contact-title" class="contact-heading">WANT TO<br />BUILD<br />SOMETHING<br />NEW?</h2>
+          <p class="contact-sub">or just say hello!</p>
         </div>
-        <div>
-          <span class="contact-label">GitHub</span>
-          <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="contact-email">@nabeelmusthafawork ↗</a>
-        </div>
-        <div class="contact-socials">
-          <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="social-pill">Repositories</a>
-          <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="social-pill">Releases</a>
+        <div class="contact-right">
+          <div>
+            <span class="contact-label">Inquiries &amp; feedback</span>
+            <a href="mailto:nabeelmusthafaofficial@gmail.com" class="contact-email char-bounce">nabeelmusthafaofficial@gmail.com</a>
+          </div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="contact-email char-bounce">@nabeelmusthafawork ↗</a>
+          </div>
+          <div class="contact-socials">
+            <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="social-pill">Repositories</a>
+            <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="social-pill">Releases</a>
+          </div>
         </div>
       </div>
     </div>
@@ -578,8 +601,10 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
