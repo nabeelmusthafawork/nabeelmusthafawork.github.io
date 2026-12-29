@@ -86,7 +86,7 @@ function buildItems() {
       desc: app.description || app.summary || '',
       platforms,
       img: app.cover || app.icon || 'assets/showcase-mobile.jpg',
-      badge: app.version || 'APP',
+      badge: app.version ? `APK · ${app.version}` : 'APK',
       raw: app,
     };
   });

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <rect width="600" height="750" fill="#FCE8C5"/>
+  <g stroke="#161210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Harsh jagged input wave (left) -->
+    <polyline points="20,400 55,345 85,455 115,320 145,465 170,395" fill="none" stroke="#161210" stroke-width="12"/>
+    <!-- Soft smooth output wave (right) -->
+    <path d="M430 395 C455 360 475 360 495 395 C515 430 535 430 555 395 C570 370 582 370 592 395" fill="none" stroke="#FF5400" stroke-width="16"/>
+    <!-- Studio Headphones -->
+    <path d="M170 375 C170 250 228 190 300 190 C372 190 430 250 430 375" fill="none" stroke="#161210" stroke-width="26"/>
+    <path d="M170 375 C170 250 228 190 300 190 C372 190 430 250 430 375" fill="none" stroke="#FF5400" stroke-width="10"/>
+    <!-- Left earcup -->
+    <rect x="136" y="340" width="68" height="145" rx="34" fill="#FDF8F5"/>
+    <rect x="150" y="366" width="38" height="93" rx="19" fill="#161210"/>
+    <!-- Right earcup -->
+    <rect x="396" y="340" width="68" height="145" rx="34" fill="#FDF8F5"/>
+    <rect x="412" y="366" width="38" height="93" rx="19" fill="#FF5400"/>
+    <!-- Center calm ripple rings -->
+    <circle cx="300" cy="410" r="68" fill="#FF5400"/>
+    <circle cx="300" cy="410" r="42" fill="#FDF8F5"/>
+    <circle cx="300" cy="410" r="18" fill="#161210" stroke="none"/>
+    <!-- Cord curving down -->
+    <path d="M170 485 C170 590 300 560 300 660" fill="none" stroke="#161210" stroke-width="10"/>
+    <!-- Soft accents -->
+    <circle cx="465" cy="195" r="14" fill="#FF5400" stroke="none"/>
+    <path d="M130 165 L138 185 L158 193 L138 201 L130 221 L122 201 L102 193 L122 185 Z" fill="#FF5400" stroke-width="5"/>
+  </g>
+</svg>

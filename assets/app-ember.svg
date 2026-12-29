@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <rect width="600" height="750" fill="#FBD9CE"/>
+  <g stroke="#161210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Decorative sound arcs -->
+    <path d="M110 250 C140 200 140 160 110 120" fill="none" stroke="#FF5400" stroke-width="14"/>
+    <path d="M490 250 C460 200 460 160 490 120" fill="none" stroke="#FF5400" stroke-width="14"/>
+    <path d="M70 290 C110 215 110 155 70 95" fill="none" stroke="#161210" stroke-width="8"/>
+    <path d="M530 290 C490 215 490 155 530 95" fill="none" stroke="#161210" stroke-width="8"/>
+    <!-- Main stylized cassette / player body -->
+    <rect x="110" y="295" width="380" height="295" rx="34" fill="#FDF8F5"/>
+    <rect x="148" y="335" width="304" height="142" rx="20" fill="#161210"/>
+    <!-- Reels -->
+    <circle cx="235" cy="406" r="46" fill="#FF5400"/>
+    <circle cx="235" cy="406" r="16" fill="#FDF8F5"/>
+    <circle cx="365" cy="406" r="46" fill="#FDF8F5"/>
+    <circle cx="365" cy="406" r="16" fill="#161210"/>
+    <!-- Tape bar -->
+    <rect x="275" y="394" width="50" height="24" rx="6" fill="#FF5400" stroke="none"/>
+    <!-- Flame equalizer emerging -->
+    <path d="M300 110 C320 160 365 182 365 232 C365 268 336 294 300 294 C264 294 235 268 235 232 C235 198 256 178 272 158 C275 180 286 190 294 182 C292 158 292 132 300 110 Z" fill="#FF5400"/>
+    <path d="M300 198 C312 220 326 232 326 250 C326 266 314 276 300 276 C286 276 274 266 274 250 C274 234 288 220 300 198 Z" fill="#FDF8F5"/>
+    <!-- Bottom controls -->
+    <rect x="170" y="514" width="42" height="36" rx="8" fill="#161210"/>
+    <rect x="234" y="514" width="42" height="36" rx="8" fill="#FF5400"/>
+    <rect x="298" y="514" width="132" height="36" rx="18" fill="#161210"/>
+    <!-- Sparkles -->
+    <path d="M185 165 L193 185 L213 193 L193 201 L185 221 L177 201 L157 193 L177 185 Z" fill="#FF5400" stroke-width="5"/>
+    <circle cx="430" cy="195" r="12" fill="#161210" stroke="none"/>
+  </g>
+</svg>

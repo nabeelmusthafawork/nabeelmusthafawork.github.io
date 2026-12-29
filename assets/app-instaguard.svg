@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <rect width="600" height="750" fill="#DFEBF2"/>
+  <g stroke="#161210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Redirect swooshes -->
+    <path d="M110 530 C70 430 95 270 190 210" fill="none" stroke="#FF5400" stroke-width="14"/>
+    <path d="M415 215 C500 265 530 390 485 510" fill="none" stroke="#161210" stroke-width="8" stroke-dasharray="16 18"/>
+    <!-- Smartphone frame -->
+    <rect x="175" y="130" width="250" height="490" rx="38" fill="#FDF8F5"/>
+    <rect x="200" y="176" width="200" height="398" rx="18" fill="#161210"/>
+    <!-- Notch -->
+    <rect x="262" y="148" width="76" height="12" rx="6" fill="#161210" stroke="none"/>
+    <!-- Blocked Reel icon inside screen -->
+    <rect x="234" y="232" width="132" height="132" rx="22" fill="#FDF8F5"/>
+    <polygon points="282,268 338,298 282,328" fill="#161210"/>
+    <line x1="226" y1="370" x2="374" y2="226" stroke="#FF5400" stroke-width="18"/>
+    <!-- Shield redirect badge popping out -->
+    <path d="M300 390 L382 420 L382 486 C382 540 345 578 300 598 C255 578 218 540 218 486 L218 420 Z" fill="#FF5400"/>
+    <path d="M266 492 L292 518 L340 462" fill="none" stroke="#FDF8F5" stroke-width="16"/>
+    <!-- Floating sparkles -->
+    <path d="M470 155 L478 175 L498 183 L478 191 L470 211 L462 191 L442 183 L462 175 Z" fill="#FF5400" stroke-width="5"/>
+    <circle cx="118" cy="180" r="14" fill="#FF5400" stroke="none"/>
+    <circle cx="122" cy="592" r="12" fill="#161210" stroke="none"/>
+  </g>
+</svg>

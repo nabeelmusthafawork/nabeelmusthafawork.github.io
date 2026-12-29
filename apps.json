@@ -1,3 +1,72 @@
 {
-  "apps": []
+  "apps": [
+    {
+      "slug": "ember",
+      "name": "Ember",
+      "version": "v1.0.0",
+      "category": "Music",
+      "tag": "ember-v1.0.0",
+      "cover": "assets/app-ember.svg",
+      "summary": "Minimal black, white, and orange music player for local playback, streaming, and downloads.",
+      "description": "Ember is a minimal native Kotlin + Jetpack Compose music player for Android (com.nabeel.ember). Play local audio files or search, stream, and download songs into a unified offline-friendly library with background playback controls, mini-player, and lightweight image caching.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "Ember.apk",
+          "label": "Android APK (com.nabeel.ember)"
+        }
+      ]
+    },
+    {
+      "slug": "instaguard",
+      "name": "InstaGuard",
+      "version": "v1.0.0",
+      "category": "Focus",
+      "tag": "instaguard-v1.0.0",
+      "cover": "assets/app-instaguard.svg",
+      "summary": "Distraction blocker that redirects you out of Reels, Shorts, Spotlight, and Explore.",
+      "description": "Instead of locking you out of social apps completely, InstaGuard (com.instaguard.app) detects short-form video and feed tabs across Instagram, YouTube, X, Reddit, TikTok, Snapchat, and Facebook and redirects you to calmer tabs like Profile, Subscriptions, or Messages. Requires Android Accessibility permission.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "InstaGuard.apk",
+          "label": "Android APK (com.instaguard.app)"
+        }
+      ]
+    },
+    {
+      "slug": "pureguard",
+      "name": "PureGuard",
+      "version": "v1.0.0",
+      "category": "Security",
+      "tag": "pureguard-v1.0.0",
+      "cover": "assets/app-pureguard.svg",
+      "summary": "On-device DNS-filtering VPN, browser guard, and anti-tamper self-lock for Android.",
+      "description": "PureGuard (com.pureguard.app) combines a local on-device DNS-filtering VPN (no external servers), Accessibility-based browser scanning across Chrome, Firefox, Brave, Samsung Internet, Edge, and Opera, plus optional Device Admin lock mode to prevent bypassing or uninstalling blocks.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "PureGuard.apk",
+          "label": "Android APK (com.pureguard.app)"
+        }
+      ]
+    },
+    {
+      "slug": "softear",
+      "name": "SoftEar",
+      "version": "v1.0.0",
+      "category": "Audio",
+      "tag": "softear-v1.0.0",
+      "cover": "assets/app-softear.svg",
+      "summary": "Real-time C++ DSP sound-softening and acoustic comfort app for wired headphones.",
+      "description": "SoftEar (com.softear.app) listens through your mic, softens harsh sounds in real time with a low-latency Google Oboe C++ DSP engine, and plays protected audio through wired headphones. Includes live meters, presets, A/B compare, auto-stop on unplug, and built-in street-noise demos. Requires Microphone permission.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "SoftEar.apk",
+          "label": "Android APK (com.softear.app)"
+        }
+      ]
+    }
+  ]
 }
