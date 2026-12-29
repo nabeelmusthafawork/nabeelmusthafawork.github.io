@@ -49,40 +49,8 @@ function escapeHtml(str) {
 function resolveDownloadUrl(app, dl) {
   if (dl.url) return dl.url;
   const repo = app.releaseRepo || DEFAULT_RELEASE_REPO;
-  const tag = app.tag;
-  const file = dl.file;
-  if (!tag || !file) return `https://github.com/${repo}/releases`;
-  return `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(file)}`;
-}
-
-function renderIcon(app) {
-  if (app.icon) {
-    return `<img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)} icon" loading="lazy" />`;
-  }
-  const initials = (app.name || 'AP')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0] || '')
-    .join('')
-    .toUpperCase();
-  return escapeHtml(initials);
-}
-
-function buildCategoryChips() {
-  const wrap = document.getElementById('category-filters');
-  const categories = [...new Set(state.apps.map((a) => a.category).filter(Boolean))].sort();
-  if (categories.length <= 1) {
-    wrap.innerHTML = '';
-    return;
-  }
-  const items = ['all', ...categories];
-  wrap.innerHTML = items
-    .map((cat) => {
-      const label = cat === 'all' ? 'All categories' : cat;
-      const active = state.category === cat ? 'active' : '';
-      return `<button type="button" class="chip ${active}" data-category="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
-    })
-    .join('');
+  if (!app.tag || !dl.file) return `https://github.com/${repo}/releases`;
+  return `https://github.com/${repo}/releases/download/${encodeURIComponent(app.tag)}/${encodeURIComponent(dl.file)}`;
 }
 
 function getPreferredDownload(app) {
@@ -95,17 +63,30 @@ function getPreferredDownload(app) {
   return downloads[0];
 }
 
-function renderApps() {
-  const grid = document.getElementById('apps-grid');
-  document.getElementById('stat-apps').textContent = String(state.apps.length);
+function buildCategoryFilters() {
+  const wrap = document.getElementById('category-filters');
+  const categories = [...new Set(state.apps.map((a) => a.category).filter(Boolean))].sort();
+  if (categories.length <= 1) {
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = ['all', ...categories]
+    .map((cat) => {
+      const label = cat === 'all' ? 'All' : cat;
+      const active = state.category === cat ? 'active' : '';
+      return `<button type="button" class="cat-btn ${active}" data-category="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+    })
+    .join('');
+}
 
-  if (state.apps.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-card">
-        <h3>First 5 apps are being packaged</h3>
-        <p>This store is ready for up to 50+ Android, Windows, and Linux apps. Add an entry to <code>apps.json</code> and upload your build with <code>./add-app.sh</code> to publish instantly.</p>
-      </div>
-    `;
+function renderApps() {
+  const list = document.getElementById('apps-list');
+  const count = state.apps.length;
+  document.getElementById('apps-count').textContent = String(count);
+  document.getElementById('meta-apps').textContent = `${count} ${count === 1 ? 'app' : 'apps'} published`;
+
+  if (count === 0) {
+    list.innerHTML = `<p class="empty-note">The first five releases are being prepared. Direct downloads for Android, Windows, and Linux will appear here as they ship.</p>`;
     return;
   }
 
@@ -115,47 +96,39 @@ function renderApps() {
     const matchPlatform = state.platform === 'all' || platforms.includes(state.platform);
     const matchCategory = state.category === 'all' || app.category === state.category;
     const hay = `${app.name} ${app.summary || ''} ${app.category || ''} ${platforms.join(' ')}`.toLowerCase();
-    const matchQuery = !q || hay.includes(q);
-    return matchPlatform && matchCategory && matchQuery;
+    return matchPlatform && matchCategory && (!q || hay.includes(q));
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-card">
-        <h3>No matching apps</h3>
-        <p>Try clearing the search or switching the platform filter.</p>
-      </div>
-    `;
+    list.innerHTML = `<p class="empty-note">No apps match this filter.</p>`;
     return;
   }
 
-  grid.innerHTML = filtered
-    .map((app) => {
+  list.innerHTML = filtered
+    .map((app, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
       const platforms = [...new Set((app.downloads || []).map((d) => d.platform))];
-      const badges = platforms
+      const platformHtml = platforms
         .map((p) => {
-          const hl = p === state.detectedOS ? 'highlight' : '';
-          return `<span class="badge ${hl}">${escapeHtml(PLATFORM_LABELS[p] || p)}</span>`;
+          const cls = p === state.detectedOS ? 'match' : '';
+          return `<span class="${cls}">${escapeHtml(PLATFORM_LABELS[p] || p)}</span>`;
         })
         .join('');
       const preferred = getPreferredDownload(app);
-      const dlBtn = preferred
-        ? `<a class="btn btn-primary" href="${escapeHtml(resolveDownloadUrl(app, preferred))}">Download (${escapeHtml(PLATFORM_LABELS[preferred.platform] || preferred.platform)})</a>`
+      const dlLink = preferred
+        ? `<a class="row-link primary" href="${escapeHtml(resolveDownloadUrl(app, preferred))}">Download</a>`
         : '';
       return `
-        <article class="card">
-          <div class="app-head">
-            <div class="app-icon">${renderIcon(app)}</div>
-            <div>
-              <h3 class="app-title">${escapeHtml(app.name)}</h3>
-              <p class="app-meta">${escapeHtml(app.version || 'v1.0.0')}${app.category ? ` · ${escapeHtml(app.category)}` : ''}</p>
-            </div>
+        <article class="app-row">
+          <span class="row-index">${num}</span>
+          <div class="app-info">
+            <h3 class="app-name">${escapeHtml(app.name)}</h3>
+            <p class="app-summary">${escapeHtml(app.summary || '')}</p>
           </div>
-          <p class="card-desc">${escapeHtml(app.summary || '')}</p>
-          <div class="badges">${badges}</div>
-          <div class="card-actions">
-            ${dlBtn}
-            <button type="button" class="btn btn-secondary" data-open-app="${escapeHtml(app.slug)}">Details</button>
+          <div class="app-platforms">${platformHtml}</div>
+          <div class="row-actions">
+            ${dlLink}
+            <button type="button" class="row-link" data-open-app="${escapeHtml(app.slug)}">Details</button>
           </div>
         </article>
       `;
@@ -190,7 +163,6 @@ async function openAppModal(slug) {
   if (!app) return;
 
   const modal = document.getElementById('app-modal');
-  document.getElementById('modal-icon').innerHTML = renderIcon(app);
   document.getElementById('modal-title').textContent = app.name;
   document.getElementById('modal-meta').textContent = [app.version, app.category].filter(Boolean).join(' · ');
   document.getElementById('modal-desc').textContent = app.description || app.summary || '';
@@ -210,7 +182,7 @@ async function openAppModal(slug) {
               <strong>${escapeHtml(PLATFORM_LABELS[dl.platform] || dl.platform)}</strong>
               <span>${escapeHtml(bits.join(' · '))}</span>
             </div>
-            <a class="btn btn-primary" href="${escapeHtml(url)}">Download</a>
+            <a class="btn btn-primary btn-sm" href="${escapeHtml(url)}">Download</a>
           </div>
         `;
       })
@@ -222,10 +194,11 @@ async function openAppModal(slug) {
   const links = [];
   const repo = app.releaseRepo || DEFAULT_RELEASE_REPO;
   if (app.tag) {
-    links.push(`<a href="https://github.com/${encodeURIComponent(repo.split('/')[0])}/${encodeURIComponent(repo.split('/')[1])}/releases/tag/${encodeURIComponent(app.tag)}" target="_blank" rel="noopener">Release notes ↗</a>`);
+    const [owner, name] = repo.split('/');
+    links.push(`<a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/releases/tag/${encodeURIComponent(app.tag)}" target="_blank" rel="noopener">Release notes</a>`);
   }
   if (app.sourceUrl) {
-    links.push(`<a href="${escapeHtml(app.sourceUrl)}" target="_blank" rel="noopener">Source code ↗</a>`);
+    links.push(`<a href="${escapeHtml(app.sourceUrl)}" target="_blank" rel="noopener">Source code</a>`);
   }
   document.getElementById('modal-links').innerHTML = links.join('');
 
@@ -238,7 +211,7 @@ async function openAppModal(slug) {
 }
 
 function renderRepos() {
-  const grid = document.getElementById('repos-grid');
+  const list = document.getElementById('repos-list');
   const q = state.repoQuery.trim().toLowerCase();
   const filtered = state.repos.filter((repo) => {
     if (!q) return true;
@@ -247,27 +220,25 @@ function renderRepos() {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<p class="status-msg">No repositories match "${escapeHtml(state.repoQuery)}".</p>`;
+    list.innerHTML = `<p class="empty-note">No repositories match "${escapeHtml(state.repoQuery)}".</p>`;
     return;
   }
 
-  grid.innerHTML = filtered
+  list.innerHTML = filtered
     .map((repo) => {
       const updated = new Date(repo.pushed_at).toLocaleDateString(undefined, {
         month: 'short',
         year: 'numeric',
       });
+      const stars = repo.stargazers_count > 0 ? ` · ${repo.stargazers_count} stars` : '';
       return `
-        <article class="card">
-          <div class="repo-head">
+        <article class="repo-row">
+          <div class="repo-top">
             <a class="repo-name" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener">${escapeHtml(repo.name)}</a>
-            <span class="badge">${escapeHtml(repo.language || 'Code')}</span>
+            <span class="repo-lang">${escapeHtml(repo.language || '')}</span>
           </div>
-          <p class="card-desc">${escapeHtml(repo.description || 'No description provided.')}</p>
-          <div class="repo-foot">
-            <span>★ ${repo.stargazers_count}</span>
-            <span>Updated ${escapeHtml(updated)}</span>
-          </div>
+          ${repo.description ? `<p class="repo-desc">${escapeHtml(repo.description)}</p>` : ''}
+          <span class="repo-meta">Updated ${escapeHtml(updated)}${stars}</span>
         </article>
       `;
     })
@@ -283,27 +254,27 @@ async function loadApps() {
   } catch {
     state.apps = [];
   }
-  buildCategoryChips();
+  buildCategoryFilters();
   renderApps();
 }
 
 async function loadRepos() {
-  const grid = document.getElementById('repos-grid');
+  const list = document.getElementById('repos-list');
   try {
     const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`);
     if (!res.ok) throw new Error('GitHub API error');
     const all = await res.json();
     state.repos = all.filter((r) => !r.fork && r.name !== `${GITHUB_USER}.github.io`);
-    document.getElementById('stat-repos').textContent = String(state.repos.length);
+    document.getElementById('repos-count').textContent = String(state.repos.length);
     renderRepos();
   } catch {
-    document.getElementById('stat-repos').textContent = '—';
-    grid.innerHTML = `<p class="status-msg">Could not load repositories right now. <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">View on GitHub ↗</a></p>`;
+    document.getElementById('repos-count').textContent = '—';
+    list.innerHTML = `<p class="empty-note">Could not load repositories right now. <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener" style="color:var(--accent);">Open GitHub</a></p>`;
   }
 }
 
 function bindEvents() {
-  document.getElementById('stat-os').textContent = state.detectedOS
+  document.getElementById('meta-os').textContent = state.detectedOS
     ? PLATFORM_LABELS[state.detectedOS]
     : 'Web';
 
@@ -321,8 +292,10 @@ function bindEvents() {
     const btn = e.target.closest('button[data-platform]');
     if (!btn) return;
     state.platform = btn.dataset.platform;
-    document.querySelectorAll('#platform-filters .chip').forEach((c) => {
-      c.classList.toggle('active', c === btn);
+    document.querySelectorAll('#platform-filters .tab').forEach((t) => {
+      const active = t === btn;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
     });
     renderApps();
   });
@@ -331,13 +304,13 @@ function bindEvents() {
     const btn = e.target.closest('button[data-category]');
     if (!btn) return;
     state.category = btn.dataset.category;
-    document.querySelectorAll('#category-filters .chip').forEach((c) => {
-      c.classList.toggle('active', c === btn);
+    document.querySelectorAll('#category-filters .cat-btn').forEach((b) => {
+      b.classList.toggle('active', b === btn);
     });
     renderApps();
   });
 
-  document.getElementById('apps-grid').addEventListener('click', (e) => {
+  document.getElementById('apps-list').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-open-app]');
     if (btn) openAppModal(btn.dataset.openApp);
   });
