@@ -2,10 +2,10 @@ const GITHUB_USER = 'nabeelmusthafawork';
 const PLATFORM_LABELS = { android: 'Android', windows: 'Windows', linux: 'Linux' };
 
 const REPO_ART = {
-  visionmodelreplacer: { img: 'assets/showcase-vision.jpg', tag: 'AI Vision' },
-  'flagvault-machines': { img: 'assets/showcase-tools.jpg', tag: 'OVA Releases' },
-  'veridian-wasteline-ctf': { img: 'assets/showcase-vault.jpg', tag: 'CTF Lab' },
-  filesync: { img: 'assets/showcase-filesync.jpg', tag: 'File Sync' },
+  visionmodelreplacer: { img: 'assets/showcase-vision.webp', tag: 'AI Vision' },
+  'flagvault-machines': { img: 'assets/showcase-tools.webp', tag: 'OVA Releases' },
+  'veridian-wasteline-ctf': { img: 'assets/showcase-vault.webp', tag: 'CTF Lab' },
+  filesync: { img: 'assets/showcase-filesync.webp', tag: 'File Sync' },
 };
 
 const state = {
@@ -250,22 +250,22 @@ const PLAIN_REPO_COPY = {
   visionmodelreplacer: {
     title: 'Vision Model Replacer',
     desc: 'Lets an AI model with no vision capability see, control, and interact with your desktop or laptop screen. It turns screenshots into plain readable text with exact positions, then performs real clicks and typing locally on your computer without needing a GPU or cloud service.',
-    img: 'assets/showcase-vision.jpg',
+    img: 'assets/showcase-vision.webp',
   },
   'flagvault-machines': {
     title: 'Practice Lab Machines',
     desc: 'Stores ready-to-download practice security lab machines split into easy download parts so you can grab them directly without waiting on slow mirrors or bloated installers.',
-    img: 'assets/showcase-tools.jpg',
+    img: 'assets/showcase-tools.webp',
   },
   'veridian-wasteline-ctf': {
     title: 'Veridian Security Lab',
     desc: 'A self-contained two-layer security puzzle lab you import once into VirtualBox. It packs a second hidden machine inside the first, four flags to capture, and a plain step-by-step walkthrough PDF.',
-    img: 'assets/showcase-vault.jpg',
+    img: 'assets/showcase-vault.webp',
   },
   filesync: {
     title: 'File Sync',
     desc: 'A shared folder that automatically stays in sync across all your devices on the same Wi-Fi. It finds your other devices by itself, watches for changes, and gives you a simple live page to see what synced.',
-    img: 'assets/showcase-filesync.jpg',
+    img: 'assets/showcase-filesync.webp',
   },
 };
 
@@ -534,7 +534,7 @@ function renderRepos() {
       const plain = PLAIN_REPO_COPY[repo.name];
       const title = plain?.title || repo.name.replace(/[-_]+/g, ' ');
       const desc = plain?.desc || repo.description || 'A public project shared on GitHub.';
-      const img = plain?.img || REPO_ART[repo.name]?.img || 'assets/showcase-tools.jpg';
+      const img = plain?.img || REPO_ART[repo.name]?.img || 'assets/showcase-tools.webp';
       return `
         <a class="dial-item" href="project.html?repo=${encodeURIComponent(repo.name)}" data-repo-name="${escapeHtml(repo.name)}" draggable="false" aria-label="View ${escapeHtml(title)}">
           <div class="dial-thumb"><img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" draggable="false" /></div>
@@ -559,45 +559,27 @@ function renderContextualReel() {}
    3. EXACT TWO26 GSAP ANIMATION MODULES
    ========================= */
 
-/* A. Dual-Stroke Curtain Loader -> Releases Hero */
+/* A. Deliberate 3s Spinner Loader -> Reveals Site + Hero */
 function initPageLoader(onReady) {
   const loader = document.getElementById('loader');
-  const word = document.getElementById('loader-word');
-  const orange = document.getElementById('loader-orange');
-  const pink = document.getElementById('loader-pink');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = sessionStorage.getItem('nm_loader_seen') === '1';
-
-  if (!loader || reduced || seen || typeof window.gsap === 'undefined') {
-    if (loader) loader.style.display = 'none';
+  const root = document.documentElement;
+  if (!loader) {
+    root.classList.remove('is-loading');
     onReady();
     return;
   }
 
-  sessionStorage.setItem('nm_loader_seen', '1');
-  const g = window.gsap;
-  const hasDraw = typeof window.DrawSVGPlugin !== 'undefined';
-  if (hasDraw) g.set([orange, pink], { drawSVG: '0% 100%', strokeWidth: 3000 });
-  g.set(word, { scale: 0.7, opacity: 0 });
+  if (state.lenis) state.lenis.stop();
+  window.scrollTo(0, 0);
 
-  const tl = g.timeline({
-    onComplete: () => {
-      loader.style.display = 'none';
-      if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
-    },
-  });
-
-  tl.to(word, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2.8)' })
-    .to({}, { duration: 0.16 })
-    .add('sweep')
-    .to(pink, hasDraw
-      ? { drawSVG: '50% 100%', strokeWidth: 1000, y: 1800, x: 900, duration: 0.65, ease: 'power2.inOut' }
-      : { opacity: 0, y: 400, duration: 0.5, ease: 'power2.inOut' }, 'sweep')
-    .to(word, { opacity: 0, scale: 0.9, duration: 0.18, ease: 'power1.out' }, 'sweep+=0.12')
-    .to(orange, hasDraw
-      ? { drawSVG: '50% 100%', strokeWidth: 1000, y: 1800, x: -900, duration: 0.65, ease: 'power2.inOut' }
-      : { opacity: 0, y: -400, duration: 0.5, ease: 'power2.inOut' }, 'sweep+=0.16')
-    .call(onReady, [], 'sweep+=0.35');
+  setTimeout(() => {
+    root.classList.remove('is-loading');
+    loader.classList.add('is-done');
+    if (state.lenis) state.lenis.start();
+    if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
+    onReady();
+    setTimeout(() => { loader.style.display = 'none'; }, 600);
+  }, 3000);
 }
 
 /* B. Navbar Pill Scribble Draw Hover */
@@ -715,7 +697,16 @@ function initHeroMarquee() {
   }
   if (tp && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const len = unit ? unit.getComputedTextLength() : 1400;
-    g.to(tp, { attr: { startOffset: -len }, duration: len / 75, ease: 'none', repeat: -1 });
+    const marqueeTween = g.to(tp, { attr: { startOffset: -len }, duration: len / 75, ease: 'none', repeat: -1 });
+    // Pause offscreen SVG textPath repaints when scrolled past hero
+    if (typeof window.ScrollTrigger !== 'undefined') {
+      window.ScrollTrigger.create({
+        trigger: '.section-hero',
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (s) => (s.isActive ? marqueeTween.play() : marqueeTween.pause()),
+      });
+    }
   }
 }
 
@@ -743,7 +734,7 @@ function initAboutPinned() {
     chars.forEach((c) => para.appendChild(c));
   }
 
-  g.set(chars, { color: 'rgba(255, 84, 0, 0.45)', scale: 1, rotation: 0, textShadow: '0px 0px 0px rgba(255,84,0,0)' });
+  g.set(chars, { color: 'rgba(255, 84, 0, 0.45)', scale: 1, rotation: 0 });
   g.set(pills, { opacity: 0, scale: 0.6, y: 24 });
 
   const pinDist = () => (window.innerWidth < 480 ? 1100 : window.innerWidth < 992 ? 1500 : 2100);
@@ -754,7 +745,7 @@ function initAboutPinned() {
       end: () => `+=${pinDist()}`,
       pin: section,
       pinSpacing: true,
-      scrub: window.innerWidth < 992 ? 1.1 : 1.3,
+      scrub: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
@@ -767,7 +758,6 @@ function initAboutPinned() {
       color: '#FF5400',
       scale: 1.12,
       rotation: g.utils.random(-4, 4),
-      textShadow: '0.6px 0.6px 0 #FF5400, -0.6px -0.6px 0 #FF5400, 0.6px -0.6px 0 #FF5400, -0.6px 0.6px 0 #FF5400',
       duration: 3.5,
       ease: 'power1.out',
     }, t)
@@ -775,7 +765,6 @@ function initAboutPinned() {
       color: '#000000',
       scale: 1,
       rotation: 0,
-      textShadow: '0px 0px 0px rgba(0,0,0,0)',
       duration: 3.5,
       ease: 'power1.inOut',
     }, t + 3.5);
@@ -961,7 +950,7 @@ function initServicesPath() {
           trigger: section,
           start: 'top 78%',
           end: 'bottom 72%',
-          scrub: 1.1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       });
@@ -1002,7 +991,7 @@ function initServicesPath() {
       trigger: section,
       start: 'top 70%',
       end: 'bottom 70%',
-      scrub: 1.2,
+      scrub: true,
       invalidateOnRefresh: true,
     },
   });
@@ -1205,12 +1194,12 @@ function initFaqAccordion() {
   }
 }
 
-/* N. Footer Wordmark Scroll-Stretch + Per-Char Bounce + textShadow */
+/* N. Footer Wordmark Scroll-Stretch + Per-Char Bounce */
 function initFooter() {
   if (typeof window.gsap === 'undefined') return;
   const g = window.gsap;
 
-  // Per-character hover ripple
+  // Per-character hover ripple (transform-only for 60fps)
   document.querySelectorAll('.char-bounce').forEach((link) => {
     const chars = splitChars(link);
     link.addEventListener('mouseenter', () => {
@@ -1218,16 +1207,15 @@ function initFooter() {
         g.to(ch, {
           scale: 1.14,
           rotation: g.utils.random(-7, 7),
-          textShadow: '0.4px 0.4px 0 currentColor, -0.4px -0.4px 0 currentColor, 0.4px -0.4px 0 currentColor, -0.4px 0.4px 0 currentColor',
           duration: 0.38,
           delay: idx * 0.032,
           ease: 'back.out(1.8)',
-          onComplete: () => g.to(ch, { scale: 1, rotation: 0, textShadow: '0px 0px 0px rgba(0,0,0,0)', duration: 0.5, ease: 'power2.out' }),
+          onComplete: () => g.to(ch, { scale: 1, rotation: 0, duration: 0.5, ease: 'power2.out' }),
         });
       });
     });
     link.addEventListener('mouseleave', () => {
-      g.to(chars, { scale: 1, rotation: 0, textShadow: '0px 0px 0px rgba(0,0,0,0)', duration: 0.35, stagger: 0.015, ease: 'power2.out' });
+      g.to(chars, { scale: 1, rotation: 0, duration: 0.35, stagger: 0.015, ease: 'power2.out' });
     });
   });
 
@@ -1237,6 +1225,7 @@ function initFooter() {
   if (giant && footer) {
     let released = false;
     g.set(giant, { scaleY: 0.15, transformOrigin: 'bottom center' });
+    const setGiantY = g.quickTo(giant, 'scaleY', { duration: 0.16, ease: 'power1.out' });
     window.ScrollTrigger.create({
       trigger: footer,
       start: 'top bottom',
@@ -1252,7 +1241,7 @@ function initFooter() {
         released = false;
         const vel = Math.min(Math.abs(self.getVelocity() || 0) / 1500, 0.25);
         const target = Math.max(0.15, Math.min(1.4, self.direction === 1 ? 0.15 + self.progress * 1.15 + vel : 0.15 + self.progress * 0.95));
-        g.to(giant, { scaleY: target, duration: 0.1, ease: 'power1.out', overwrite: 'auto' });
+        setGiantY(target);
       },
       onLeaveBack: () => {
         released = false;
@@ -1323,16 +1312,14 @@ function initContactOverlay() {
 function initLenis() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof window.Lenis === 'undefined') return;
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
   const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const lenis = new window.Lenis({
-    duration: isTouch ? 1.7 : 2.35,
-    wheelMultiplier: 0.55,
-    touchMultiplier: 0.85,
-    easing: easeInOutSine,
+    lerp: isTouch ? 0.055 : 0.045,
+    wheelMultiplier: 0.14,
+    touchMultiplier: 0.24,
     smoothWheel: true,
     syncTouch: isTouch,
-    syncTouchLerp: 0.055,
+    syncTouchLerp: 0.045,
   });
   state.lenis = lenis;
   if (typeof window.ScrollTrigger !== 'undefined') {
@@ -1352,7 +1339,7 @@ function initLenis() {
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -20, duration: 2.2, easing: easeInOutCubic });
+        lenis.scrollTo(target, { offset: -20, duration: 3.2, easing: easeInOutCubic });
       }
     });
   });

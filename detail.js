@@ -6,22 +6,22 @@ const PLAIN_REPO_COPY = {
   visionmodelreplacer: {
     title: 'Vision Model Replacer',
     desc: 'Lets an AI model with no vision capability see, control, and interact with your desktop or laptop screen. It turns screenshots into plain readable text with exact positions, then performs real clicks and typing locally on your computer without needing a GPU or cloud service.',
-    img: 'assets/showcase-vision.jpg',
+    img: 'assets/showcase-vision.webp',
   },
   'flagvault-machines': {
     title: 'Practice Lab Machines',
     desc: 'Stores ready-to-download practice security lab machines split into easy download parts so you can grab them directly without waiting on slow mirrors or bloated installers.',
-    img: 'assets/showcase-tools.jpg',
+    img: 'assets/showcase-tools.webp',
   },
   'veridian-wasteline-ctf': {
     title: 'Veridian Security Lab',
     desc: 'A self-contained two-layer security puzzle lab you import once into VirtualBox. It packs a second hidden machine inside the first, four flags to capture, and a plain step-by-step walkthrough PDF.',
-    img: 'assets/showcase-vault.jpg',
+    img: 'assets/showcase-vault.webp',
   },
   filesync: {
     title: 'File Sync',
     desc: 'A shared folder that automatically stays in sync across all your devices on the same Wi-Fi. It finds your other devices by itself, watches for changes, and gives you a simple live page to see what synced.',
-    img: 'assets/showcase-filesync.jpg',
+    img: 'assets/showcase-filesync.webp',
   },
 };
 
@@ -146,13 +146,12 @@ function initCommonMotion() {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof window.Lenis !== 'undefined') {
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     const lenis = new window.Lenis({
-      duration: isTouch ? 1.7 : 2.35,
-      wheelMultiplier: 0.55,
-      touchMultiplier: 0.85,
-      easing: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+      lerp: isTouch ? 0.055 : 0.045,
+      wheelMultiplier: 0.14,
+      touchMultiplier: 0.24,
       smoothWheel: true,
       syncTouch: isTouch,
-      syncTouchLerp: 0.055,
+      syncTouchLerp: 0.045,
     });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
@@ -290,7 +289,7 @@ async function initProjectPage() {
   document.getElementById('proj-crumb-name').textContent = plain?.title || repoName;
   document.getElementById('proj-title').textContent = plain?.title || repoName;
   document.getElementById('proj-desc').textContent = plain?.desc || '';
-  document.getElementById('proj-thumb').src = plain?.img || 'assets/showcase-tools.jpg';
+  document.getElementById('proj-thumb').src = plain?.img || 'assets/showcase-tools.webp';
   document.getElementById('proj-thumb').alt = plain?.title || repoName;
   document.getElementById('proj-slug').textContent = `${GITHUB_USER}/${repoName}`;
   document.getElementById('proj-gh-btn').href = ghUrl;
@@ -391,7 +390,7 @@ async function initProjectPage() {
           const p = PLAIN_REPO_COPY[r.name];
           return `
             <a class="more-card" href="project.html?repo=${encodeURIComponent(r.name)}">
-              <img src="${escapeHtml(p?.img || 'assets/showcase-tools.jpg')}" alt="${escapeHtml(p?.title || r.name)}" />
+              <img src="${escapeHtml(p?.img || 'assets/showcase-tools.webp')}" alt="${escapeHtml(p?.title || r.name)}" />
               <div>
                 <strong>${escapeHtml(p?.title || r.name)}</strong>
                 <span>${escapeHtml(r.language || 'Project')}</span>
