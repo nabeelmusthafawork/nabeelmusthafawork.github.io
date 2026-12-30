@@ -6,14 +6,14 @@
       "version": "v1.0.0",
       "category": "Music",
       "tag": "ember-v1.0.0",
-      "cover": "assets/app-ember.svg",
-      "summary": "Minimal black, white, and orange music player for local playback, streaming, and downloads.",
-      "description": "Ember is a minimal native Kotlin + Jetpack Compose music player for Android (com.nabeel.ember). Play local audio files or search, stream, and download songs into a unified offline-friendly library with background playback controls, mini-player, and lightweight image caching.",
+      "cover": "assets/app-ember.svg?v=2",
+      "summary": "A simple music player for your phone. Play songs you already have, or search, listen, and save new ones offline.",
+      "description": "A clean black, white, and orange music player for Android. Import songs already on your phone or search, stream, and download new tracks into one offline-friendly library—with background playback controls and a simple mini-player.",
       "downloads": [
         {
           "platform": "android",
           "file": "Ember.apk",
-          "label": "Android APK (com.nabeel.ember)"
+          "label": "Android app"
         }
       ]
     },
@@ -23,14 +23,14 @@
       "version": "v1.0.0",
       "category": "Focus",
       "tag": "instaguard-v1.0.0",
-      "cover": "assets/app-instaguard.svg",
-      "summary": "Distraction blocker that redirects you out of Reels, Shorts, Spotlight, and Explore.",
-      "description": "Instead of locking you out of social apps completely, InstaGuard (com.instaguard.app) detects short-form video and feed tabs across Instagram, YouTube, X, Reddit, TikTok, Snapchat, and Facebook and redirects you to calmer tabs like Profile, Subscriptions, or Messages. Requires Android Accessibility permission.",
+      "cover": "assets/app-instaguard.svg?v=2",
+      "summary": "Stops you from getting stuck scrolling Reels, Shorts, and similar feeds—while still letting you message friends.",
+      "description": "Stops you from getting pulled into endless short-video feeds without locking you out of your social apps completely. It redirects you away from Reels, Shorts, Spotlight, Watch, and Explore on Instagram, YouTube, X, Reddit, TikTok, Snapchat, and Facebook back to calmer pages like messages and subscriptions.",
       "downloads": [
         {
           "platform": "android",
           "file": "InstaGuard.apk",
-          "label": "Android APK (com.instaguard.app)"
+          "label": "Android app"
         }
       ]
     },
@@ -38,16 +38,16 @@
       "slug": "pureguard",
       "name": "PureGuard",
       "version": "v1.0.0",
-      "category": "Security",
+      "category": "Safety",
       "tag": "pureguard-v1.0.0",
-      "cover": "assets/app-pureguard.svg",
-      "summary": "On-device DNS-filtering VPN, browser guard, and anti-tamper self-lock for Android.",
-      "description": "PureGuard (com.pureguard.app) combines a local on-device DNS-filtering VPN (no external servers), Accessibility-based browser scanning across Chrome, Firefox, Brave, Samsung Internet, Edge, and Opera, plus optional Device Admin lock mode to prevent bypassing or uninstalling blocks.",
+      "cover": "assets/app-pureguard.svg?v=2",
+      "summary": "Blocks adult websites right on your phone and lets you lock the setting so you can't easily turn it off.",
+      "description": "Filters adult websites directly on your phone without sending your browsing anywhere else. It scans pages across Chrome, Firefox, Brave, Samsung Internet, Edge, and Opera, and includes a lock mode that helps stop you from turning off or uninstalling the protection.",
       "downloads": [
         {
           "platform": "android",
           "file": "PureGuard.apk",
-          "label": "Android APK (com.pureguard.app)"
+          "label": "Android app"
         }
       ]
     },
@@ -57,14 +57,31 @@
       "version": "v1.0.0",
       "category": "Audio",
       "tag": "softear-v1.0.0",
-      "cover": "assets/app-softear.svg",
-      "summary": "Real-time C++ DSP sound-softening and acoustic comfort app for wired headphones.",
-      "description": "SoftEar (com.softear.app) listens through your mic, softens harsh sounds in real time with a low-latency Google Oboe C++ DSP engine, and plays protected audio through wired headphones. Includes live meters, presets, A/B compare, auto-stop on unplug, and built-in street-noise demos. Requires Microphone permission.",
+      "cover": "assets/app-softear.svg?v=2",
+      "summary": "Softens loud, harsh sounds in real time through wired headphones so your ears stay comfortable.",
+      "description": "Listens through your phone's mic and gently smooths out sharp everyday noise in real time before playing it back through wired headphones. Comes with simple presets, a press-and-hold button to compare with raw sound, auto-stop when unplugged, and built-in street-noise previews.",
       "downloads": [
         {
           "platform": "android",
           "file": "SoftEar.apk",
-          "label": "Android APK (com.softear.app)"
+          "label": "Android app"
+        }
+      ]
+    },
+    {
+      "slug": "cogipod",
+      "name": "Cogipod",
+      "version": "v1.0.0",
+      "category": "Assistant",
+      "tag": "cogipod-v1.0.0",
+      "cover": "assets/app-cogipod.png",
+      "summary": "A lightweight Android assistant that can look at your screen, tap through tasks, and work inside your files.",
+      "description": "A personal Android assistant that can read your screen, handle multi-step tasks, manage files, and reply out loud with a floating companion bubble. You bring your own API key and model in Settings—nothing is locked in or bundled inside the app.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "Cogipod.apk",
+          "label": "Android app"
         }
       ]
     }

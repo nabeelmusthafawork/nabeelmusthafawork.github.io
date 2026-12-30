@@ -1,21 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
-  <rect width="600" height="750" fill="#DCE8D8"/>
-  <g stroke="#161210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Subtle network ring lattice -->
-    <circle cx="300" cy="365" r="215" fill="none" stroke="#161210" stroke-width="6" stroke-dasharray="14 16"/>
-    <circle cx="300" cy="365" r="165" fill="none" stroke="#FF5400" stroke-width="12" stroke-opacity="0.9"/>
-    <!-- Shield base -->
-    <path d="M300 135 L465 198 L465 352 C465 480 390 562 300 615 C210 562 135 480 135 352 L135 198 Z" fill="#FDF8F5"/>
-    <path d="M300 175 L430 225 L430 350 C430 452 370 520 300 566 C230 520 170 452 170 350 L170 225 Z" fill="#161210"/>
-    <!-- Chunky Orange Padlock inside -->
-    <path d="M256 340 L256 296 C256 270 276 250 300 250 C324 250 344 270 344 296 L344 340" fill="none" stroke="#FDF8F5" stroke-width="20"/>
-    <rect x="226" y="336" width="148" height="128" rx="22" fill="#FF5400"/>
-    <circle cx="300" cy="390" r="18" fill="#161210" stroke="none"/>
-    <rect x="292" y="398" width="16" height="32" rx="6" fill="#161210" stroke="none"/>
-    <!-- Orbit nodes -->
-    <circle cx="110" cy="240" r="16" fill="#FF5400"/>
-    <circle cx="496" cy="480" r="16" fill="#FF5400"/>
-    <circle cx="485" cy="180" r="12" fill="#161210" stroke="none"/>
-    <path d="M125 535 L133 555 L153 563 L133 571 L125 591 L117 571 L97 563 L117 555 Z" fill="#FF5400" stroke-width="5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <rect width="108" height="108" fill="#0A0A0A"/>
+  <path d="M54,20 L80,30 V54 C80,70 68,82 54,88 C40,82 28,70 28,54 V30 Z" fill="none" stroke="#FF6B00" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M43,51 h22 v18 h-22 z" fill="#FFFFFF"/>
+  <path d="M47,51 V44 C47,39 61,39 61,44 V51" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="54" cy="57" r="2.5" fill="#FF6B00"/>
 </svg>

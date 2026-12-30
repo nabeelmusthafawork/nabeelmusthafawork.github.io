@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App — Nabeel Musthafa</title>
+  <meta name="theme-color" content="#F8EEE8" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-body">
+  <header class="header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="nav-left">
+        <a href="index.html#apps" class="nav-pill"><span>← All Apps</span></a>
+        <a href="index.html#repos" class="nav-pill"><span>Projects</span></a>
+      </div>
+      <a href="index.html" class="nav-logo" aria-label="Nabeel Musthafa home">NABEEL</a>
+      <div class="nav-right">
+        <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="cta-btn">
+          <span class="cta-hover-fill" aria-hidden="true"></span>
+          <span class="cta-text">All Releases</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="detail-main" id="app-detail-main">
+    <div class="detail-shell">
+      <nav class="detail-crumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="index.html#apps">Apps</a>
+        <span>/</span>
+        <span id="crumb-name">Loading…</span>
+      </nav>
+
+      <section class="product-hero" id="product-hero">
+        <div class="product-media">
+          <img id="prod-logo" class="product-logo" src="" alt="" />
+        </div>
+        <div class="product-info">
+          <div class="product-badges" id="prod-badges"></div>
+          <h1 class="product-title" id="prod-title">Loading…</h1>
+          <p class="product-summary" id="prod-summary"></p>
+          <p class="product-desc" id="prod-desc"></p>
+          <div class="product-downloads" id="prod-downloads"></div>
+          <div class="product-extra-links" id="prod-links"></div>
+        </div>
+      </section>
+
+      <section class="detail-card-section">
+        <h2 class="detail-subhead">How to install</h2>
+        <div class="install-grid">
+          <div class="install-step">
+            <span class="install-num">01</span>
+            <strong>Android (.apk)</strong>
+            <p>Tap Download, then open the file from your browser or Downloads app. If prompted, allow installs from that browser.</p>
+          </div>
+          <div class="install-step">
+            <span class="install-num">02</span>
+            <strong>Windows (.exe / .msi)</strong>
+            <p>Download and run the file. If SmartScreen shows a warning for an unsigned indie app, click <em>More info → Run anyway</em>.</p>
+          </div>
+          <div class="install-step">
+            <span class="install-num">03</span>
+            <strong>Linux (.AppImage)</strong>
+            <p>Run <code>chmod +x file.AppImage &amp;&amp; ./file.AppImage</code> to launch directly without installing anything.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-more-section">
+        <h2 class="detail-subhead">More apps</h2>
+        <div class="more-grid" id="more-apps-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-top-left">
+          <h2 class="footer-heading">Back to<br />everything<br />else</h2>
+          <a href="index.html#apps" class="cta-btn">
+            <span class="cta-hover-fill" aria-hidden="true"></span>
+            <span class="cta-text">All Apps</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+            </span>
+          </a>
+        </div>
+        <div class="footer-top-right">
+          <div class="footer-cols">
+            <div>
+              <span class="footer-label">Browse</span>
+              <a href="index.html" class="footer-link">Home</a>
+              <a href="index.html#apps" class="footer-link">Apps &amp; Software</a>
+              <a href="index.html#repos" class="footer-link">Open Projects</a>
+            </div>
+            <div>
+              <span class="footer-label">Links</span>
+              <a href="https://www.linkedin.com/in/nabeel-musthafa-489079436" target="_blank" rel="noopener" class="footer-link">LinkedIn ↗</a>
+              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
+        <div class="footer-giant-word" aria-hidden="true">NABEEL</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="detail.js" defer></script>
+</body>
+</html>

@@ -6,7 +6,12 @@
   <title>Nabeel Musthafa — Apps &amp; Open Source</title>
   <meta name="description" content="Direct Android, Windows, and Linux apps plus open-source GitHub repositories by Nabeel Musthafa." />
   <meta name="theme-color" content="#FAE3E2" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5400'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,sans-serif' font-size='38' fill='%23F8EEE8'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -115,10 +120,10 @@
       </div>
 
       <div class="hero-headline-wrap">
-        <h1 class="hero-h1" id="hero-h1">APPS THAT<br />ACTUALLY SHIP</h1>
-        <span class="hero-pill pill-one"><span class="hero-pill-text">Android · Win · Linux</span></span>
-        <span class="hero-pill pill-two"><span class="hero-pill-text">Independent builder</span></span>
-        <span class="hero-pill pill-three"><span class="hero-pill-text">No funny business</span></span>
+        <h1 class="hero-h1" id="hero-h1">CODE, APPS<br />&amp; SECURITY</h1>
+        <span class="hero-pill pill-one"><span class="hero-pill-text">Developer · Kerala</span></span>
+        <span class="hero-pill pill-two"><span class="hero-pill-text">Nabeel Musthafa</span></span>
+        <span class="hero-pill pill-three"><span class="hero-pill-text">Android · Linux</span></span>
       </div>
 
       <div class="hero-art-wrap">
@@ -134,9 +139,9 @@
           <path id="hero-marquee-bg" d="M-60 235C220 155 480 120 720 115C960 110 1220 145 1500 225" stroke="#FF5400" stroke-width="102" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           <text class="marquee-text" dy="18">
             <textPath href="#hero-marquee-curve" id="hero-marquee-textpath" startOffset="0%">
-              <tspan id="marquee-unit">DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
-              <tspan>DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
-              <tspan>DIRECT DOWNLOADS  •  ANDROID APKS  •  WINDOWS &amp; LINUX  •  TARGET 50 APPS  • </tspan>
+              <tspan id="marquee-unit">NABEEL MUSTHAFA  •  SECURITY &amp; CTF  •  OPEN SOURCE  •  ANDROID &amp; DESKTOP  • </tspan>
+              <tspan>NABEEL MUSTHAFA  •  SECURITY &amp; CTF  •  OPEN SOURCE  •  ANDROID &amp; DESKTOP  • </tspan>
+              <tspan>NABEEL MUSTHAFA  •  SECURITY &amp; CTF  •  OPEN SOURCE  •  ANDROID &amp; DESKTOP  • </tspan>
             </textPath>
           </text>
         </svg>
@@ -148,23 +153,40 @@
       <div class="about-inner">
         <p class="eyebrow">A bit about me</p>
         <p class="about-statement" id="about-statement">
-          I build small, focused apps meant to run straight on your phone or desktop. No app-store middlemen, no bloated installers—just direct GitHub releases for Android, Windows, and Linux.
+          I'm Nabeel Musthafa, an independent developer from Kerala building practical Android apps, desktop tools, and hands-on security labs. Everything I make is built to be useful and shared openly.
         </p>
-        <span class="about-pill ap-one">Target: 50 apps</span>
-        <span class="about-pill ap-two">Zero bloat</span>
-        <span class="about-pill ap-three">Direct releases</span>
+        <span class="about-pill ap-one">Independent</span>
+        <span class="about-pill ap-two">Kerala, India</span>
+        <span class="about-pill ap-three">Open source</span>
       </div>
     </section>
 
-    <!-- 3. CONTEXTUAL LIVE INDEX REEL (Velocity-Reactive & Clickable!) -->
-    <section class="section-showcase" id="showcase" aria-label="Quick index of apps and repos">
-      <div class="showcase-head">
-        <span class="eyebrow">Quick reel · tap anything to jump in</span>
+    <!-- 3. FEATURED CURVED ARC CARDS (Moved up from Apps!) -->
+    <section class="section-featured" id="featured" aria-label="Featured picks">
+      <div class="projects-header">
+        <span class="eyebrow eyebrow-corner">Featured picks</span>
+        <div class="dual-heading" data-magnetic-heading>
+          <h2 class="section-heading">FEATURED</h2>
+          <div class="section-heading shadow-layer" aria-hidden="true">FEATURED</div>
+        </div>
       </div>
-      <div class="showcase-track" id="showcase-track"></div>
+
+      <div class="arc-stage" id="featured-arc-stage">
+        <div class="arc-viewport" id="featured-grid" aria-live="polite"></div>
+        <div class="arc-nav">
+          <button type="button" class="arc-btn" id="featured-prev" aria-label="Previous featured item">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5" /></svg>
+          </button>
+          <span class="arc-counter" id="featured-counter">01 / 04</span>
+          <button type="button" class="arc-btn" id="featured-next" aria-label="Next featured item">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+          </button>
+        </div>
+        <p class="arc-hint">Drag, scroll sideways, or tap a card to browse · tap the center card to open</p>
+      </div>
     </section>
 
-    <!-- 4. DEDICATED APPS & SOFTWARE SECTION -->
+    <!-- 4. CLEAN WATCH-STYLE APPS & SOFTWARE LISTING (No cards, plain English!) -->
     <section id="apps" class="section-apps">
       <div class="projects-header">
         <span class="eyebrow eyebrow-corner">Direct downloads · <span id="apps-count">00</span> live</span>
@@ -176,7 +198,7 @@
 
       <div class="filter-bar">
         <div class="filter-pills" id="app-filters" role="tablist" aria-label="Filter apps by platform">
-          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-platform="all">All platforms</button>
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-platform="all">All</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="android">Android</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="windows">Windows</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-platform="linux">Linux</button>
@@ -190,16 +212,19 @@
         </label>
       </div>
 
-      <div class="projects-grid" id="apps-grid" aria-live="polite"></div>
+      <div class="dial-stage" id="apps-dial-stage">
+        <div class="dial-viewport" id="apps-list" aria-live="polite"></div>
+        <div class="dial-ticks" id="apps-ticks" role="tablist" aria-label="Select app"></div>
+      </div>
 
       <div class="projects-end" id="projects-end">
-        <p class="projects-end-para">FOUR LIVE TODAY.<br />AIMING FOR FIFTY.</p>
-        <span class="end-pill ep-one"><span class="end-pill-text">Direct APKs</span></span>
+        <p class="projects-end-para">FIVE LIVE TODAY.<br />AIMING FOR FIFTY.</p>
+        <span class="end-pill ep-one"><span class="end-pill-text">Direct downloads</span></span>
         <span class="end-pill ep-two"><span class="end-pill-text">Free forever</span></span>
-        <span class="end-pill ep-three"><span class="end-pill-text">More shipping</span></span>
+        <span class="end-pill ep-three"><span class="end-pill-text">More coming</span></span>
         <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="cta-btn cta-large">
           <span class="cta-hover-fill" aria-hidden="true"></span>
-          <span class="cta-text">All GitHub Releases</span>
+          <span class="cta-text">All Downloads</span>
           <span class="cta-arrow" aria-hidden="true">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 12L12 4M6 4h6v6" />
@@ -209,36 +234,39 @@
       </div>
     </section>
 
-    <!-- 5. SEPARATE DEDICATED GITHUB REPOSITORIES SECTION -->
+    <!-- 5. SEPARATE WATCH-STYLE OPEN SOURCE LISTING (No cards, plain English!) -->
     <section id="repos" class="section-repos">
       <div class="repos-shell">
         <div class="projects-header">
-          <span class="eyebrow eyebrow-corner">GitHub · <span id="repos-count">—</span> public repos</span>
+          <span class="eyebrow eyebrow-corner">GitHub · <span id="repos-count">—</span> public</span>
           <div class="dual-heading" data-magnetic-heading>
-            <h2 class="section-heading">OPEN SOURCE<br />REPOS</h2>
-            <div class="section-heading shadow-layer" aria-hidden="true">OPEN SOURCE<br />REPOS</div>
+            <h2 class="section-heading">OPEN<br />PROJECTS</h2>
+            <div class="section-heading shadow-layer" aria-hidden="true">OPEN<br />PROJECTS</div>
           </div>
         </div>
 
         <div class="repos-toolbar">
-          <p class="repos-intro">Live-synced straight from <strong>@nabeelmusthafawork</strong> — scripts, CTF labs, tools, and experiments.</p>
-          <label class="search-pill" aria-label="Search GitHub repositories">
+          <p class="repos-intro">Everything else I've shared publicly — tools, puzzles, and handy helpers.</p>
+          <label class="search-pill" aria-label="Search projects">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="M21 21l-4.2-4.2" />
             </svg>
-            <input id="repo-search" type="search" placeholder="Search repos" autocomplete="off" />
+            <input id="repo-search" type="search" placeholder="Search projects" autocomplete="off" />
           </label>
         </div>
 
-        <div class="repos-grid" id="repos-grid" aria-live="polite">
-          <p class="projects-empty">Loading repositories…</p>
+        <div class="dial-stage dial-stage-repos" id="repos-dial-stage">
+          <div class="dial-viewport" id="repos-list" aria-live="polite">
+            <p class="watch-empty">Loading projects…</p>
+          </div>
+          <div class="dial-ticks" id="repos-ticks" role="tablist" aria-label="Select project"></div>
         </div>
 
         <div class="repos-footer-cta">
           <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="cta-btn cta-large">
             <span class="cta-hover-fill" aria-hidden="true"></span>
-            <span class="cta-text">Browse on GitHub</span>
+            <span class="cta-text">See All on GitHub</span>
             <span class="cta-arrow" aria-hidden="true">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 12L12 4M6 4h6v6" />
@@ -541,7 +569,7 @@
             </button>
             <div class="faq-btm">
               <div class="answer-bubble">
-                <div class="faq-answer-text">Shipping them in waves. The first 4 Android apps are live right now—Ember, InstaGuard, PureGuard, and SoftEar—and this hub is wired to scale effortlessly to 50+ releases across Android, Windows, and Linux.</div>
+                <div class="faq-answer-text">Shipping them in waves. The first 5 Android apps are live right now—Ember, InstaGuard, PureGuard, SoftEar, and Cogipod—and this hub is wired to scale effortlessly to 50+ releases across Android, Windows, and Linux.</div>
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
@@ -557,6 +585,49 @@
               </div>
               <div class="faq-avatar" aria-hidden="true">NM</div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8.5 LINKEDIN PROFILE SHOWCASE -->
+    <section class="section-linkedin" aria-label="LinkedIn profile">
+      <div class="li-profile-card">
+        <div class="li-banner">
+          <span class="li-banner-badge">in</span>
+        </div>
+
+        <div class="li-body">
+          <div class="li-top-row">
+            <img src="assets/profile-nabeel.jpg" alt="Nabeel Musthafa" class="li-avatar" />
+            <a href="https://www.linkedin.com/in/nabeel-musthafa-489079436" target="_blank" rel="noopener" class="li-btn">Connect on LinkedIn ↗</a>
+          </div>
+
+          <div class="li-identity">
+            <h3 class="li-name">Nabeel Musthafa <span class="li-pronouns">He/Him</span></h3>
+            <p class="li-headline">Founder of Cogipod | Building AI Hardware &amp; Next-Generation Personal Computing | Cybersecurity</p>
+            <p class="li-meta">Thamarassery, Kerala, India · 555 followers · 500+ connections</p>
+          </div>
+
+          <p class="li-about">
+            Building <strong>Cogipod</strong> — dedicated, screenless AI hardware exploring a new way to interact with computers — alongside hands-on work in cybersecurity, penetration testing, and security research.
+          </p>
+
+          <div class="li-exp-grid">
+            <div class="li-exp">
+              <strong>Founder</strong>
+              <span>Cogipod · Nov 2026 – Present · Kerala, India</span>
+            </div>
+            <div class="li-exp">
+              <strong>Cyber Security Engineer</strong>
+              <span>X3V · Part-time · Nov 2026 – Present</span>
+            </div>
+          </div>
+
+          <div class="li-chips">
+            <span class="li-chip">CVE-2026-152604</span>
+            <span class="li-chip">CVE-2026-152606</span>
+            <span class="li-chip">CTF Creator @ Ehackify</span>
           </div>
         </div>
       </div>
@@ -600,9 +671,9 @@
               </div>
               <div>
                 <span class="footer-label">Links</span>
+                <a href="https://www.linkedin.com/in/nabeel-musthafa-489079436" target="_blank" rel="noopener" class="footer-link char-bounce">LinkedIn ↗</a>
                 <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link char-bounce">GitHub ↗</a>
                 <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="footer-link char-bounce">Releases ↗</a>
-                <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io" target="_blank" rel="noopener" class="footer-link char-bounce">Source ↗</a>
               </div>
             </div>
             <div class="footer-meta-row">
@@ -645,37 +716,14 @@
             <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="contact-email char-bounce">@nabeelmusthafawork ↗</a>
           </div>
           <div class="contact-socials">
-            <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="social-pill">Repositories</a>
+            <a href="https://www.linkedin.com/in/nabeel-musthafa-489079436" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+            <a href="https://github.com/nabeelmusthafawork?tab=repositories" target="_blank" rel="noopener" class="social-pill">GitHub</a>
             <a href="https://github.com/nabeelmusthafawork/nabeelmusthafawork.github.io/releases" target="_blank" rel="noopener" class="social-pill">Releases</a>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- App Download Modal -->
-  <dialog id="app-modal" class="modal" aria-labelledby="modal-title">
-    <div class="modal-body">
-      <div class="modal-top">
-        <div>
-          <h3 id="modal-title"></h3>
-          <p id="modal-meta" class="modal-meta"></p>
-        </div>
-        <button type="button" id="modal-close" class="close-circle small" aria-label="Close">✕</button>
-      </div>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div id="modal-downloads" class="modal-downloads"></div>
-      <details class="install-help">
-        <summary>Install help (Android / Windows / Linux)</summary>
-        <ul>
-          <li><strong>Android (.apk)</strong> — Open the file and allow installs from your browser when prompted.</li>
-          <li><strong>Windows (.exe / .msi)</strong> — If SmartScreen pops up, choose More info → Run anyway.</li>
-          <li><strong>Linux (.AppImage)</strong> — Run <code>chmod +x file.AppImage &amp;&amp; ./file.AppImage</code>.</li>
-        </ul>
-      </details>
-      <div id="modal-links" class="modal-links"></div>
-    </div>
-  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>

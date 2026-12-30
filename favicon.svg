@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="15" fill="#FF5400"/>
+  <!-- Bold condensed geometric N matching site wordmark -->
+  <path d="M16 48V16h9.4l13.4 20.6V16H48v32h-9.1L25.2 26.8V48H16z" fill="#FDF8F5"/>
+</svg>

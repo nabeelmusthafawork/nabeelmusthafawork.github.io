@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Nabeel Musthafa</title>
+  <meta name="theme-color" content="#F8EEE8" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-body">
+  <header class="header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="nav-left">
+        <a href="index.html#repos" class="nav-pill"><span>← All Projects</span></a>
+        <a href="index.html#apps" class="nav-pill"><span>Apps</span></a>
+      </div>
+      <a href="index.html" class="nav-logo" aria-label="Nabeel Musthafa home">NABEEL</a>
+      <div class="nav-right">
+        <a id="proj-nav-gh" href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="cta-btn">
+          <span class="cta-hover-fill" aria-hidden="true"></span>
+          <span class="cta-text">GitHub</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="detail-main" id="project-detail-main">
+    <div class="detail-shell">
+      <nav class="detail-crumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="index.html#repos">Open Projects</a>
+        <span>/</span>
+        <span id="proj-crumb-name">Loading…</span>
+      </nav>
+
+      <section class="product-hero project-hero">
+        <div class="product-media">
+          <img id="proj-thumb" class="product-logo" src="" alt="" />
+        </div>
+        <div class="product-info">
+          <div class="product-badges" id="proj-badges"></div>
+          <h1 class="product-title" id="proj-title">Loading…</h1>
+          <p class="product-desc" id="proj-desc"></p>
+          <div class="project-hero-actions">
+            <a id="proj-gh-btn" href="#" target="_blank" rel="noopener" class="cta-btn cta-large">
+              <span class="cta-hover-fill" aria-hidden="true"></span>
+              <span class="cta-text">Open on GitHub</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card-section repo-browser-section">
+        <div class="repo-browser-bar">
+          <div class="repo-tabs" role="tablist">
+            <button type="button" class="repo-tab active" role="tab" aria-selected="true" data-tab="readme">README</button>
+            <button type="button" class="repo-tab" role="tab" aria-selected="false" data-tab="files">Files</button>
+          </div>
+          <span class="repo-browser-slug" id="proj-slug"></span>
+        </div>
+
+        <div id="tab-readme" class="repo-panel is-active">
+          <div id="proj-readme" class="readme-body">Loading README…</div>
+        </div>
+
+        <div id="tab-files" class="repo-panel">
+          <div id="proj-crumb" class="files-crumb"></div>
+          <div id="proj-files" class="files-list"></div>
+        </div>
+      </section>
+
+      <section class="detail-more-section">
+        <h2 class="detail-subhead">More open projects</h2>
+        <div class="more-grid" id="more-repos-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-top-left">
+          <h2 class="footer-heading">Back to<br />everything<br />else</h2>
+          <a href="index.html#repos" class="cta-btn">
+            <span class="cta-hover-fill" aria-hidden="true"></span>
+            <span class="cta-text">All Projects</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+            </span>
+          </a>
+        </div>
+        <div class="footer-top-right">
+          <div class="footer-cols">
+            <div>
+              <span class="footer-label">Browse</span>
+              <a href="index.html" class="footer-link">Home</a>
+              <a href="index.html#apps" class="footer-link">Apps &amp; Software</a>
+              <a href="index.html#repos" class="footer-link">Open Projects</a>
+            </div>
+            <div>
+              <span class="footer-label">Links</span>
+              <a href="https://www.linkedin.com/in/nabeel-musthafa-489079436" target="_blank" rel="noopener" class="footer-link">LinkedIn ↗</a>
+              <a href="https://github.com/nabeelmusthafawork" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© Copyright 2026 — Nabeel Musthafa</p>
+        <div class="footer-giant-word" aria-hidden="true">NABEEL</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="detail.js" defer></script>
+</body>
+</html>

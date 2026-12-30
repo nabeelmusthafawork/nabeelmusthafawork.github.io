@@ -1,27 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
-  <rect width="600" height="750" fill="#FCE8C5"/>
-  <g stroke="#161210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Harsh jagged input wave (left) -->
-    <polyline points="20,400 55,345 85,455 115,320 145,465 170,395" fill="none" stroke="#161210" stroke-width="12"/>
-    <!-- Soft smooth output wave (right) -->
-    <path d="M430 395 C455 360 475 360 495 395 C515 430 535 430 555 395 C570 370 582 370 592 395" fill="none" stroke="#FF5400" stroke-width="16"/>
-    <!-- Studio Headphones -->
-    <path d="M170 375 C170 250 228 190 300 190 C372 190 430 250 430 375" fill="none" stroke="#161210" stroke-width="26"/>
-    <path d="M170 375 C170 250 228 190 300 190 C372 190 430 250 430 375" fill="none" stroke="#FF5400" stroke-width="10"/>
-    <!-- Left earcup -->
-    <rect x="136" y="340" width="68" height="145" rx="34" fill="#FDF8F5"/>
-    <rect x="150" y="366" width="38" height="93" rx="19" fill="#161210"/>
-    <!-- Right earcup -->
-    <rect x="396" y="340" width="68" height="145" rx="34" fill="#FDF8F5"/>
-    <rect x="412" y="366" width="38" height="93" rx="19" fill="#FF5400"/>
-    <!-- Center calm ripple rings -->
-    <circle cx="300" cy="410" r="68" fill="#FF5400"/>
-    <circle cx="300" cy="410" r="42" fill="#FDF8F5"/>
-    <circle cx="300" cy="410" r="18" fill="#161210" stroke="none"/>
-    <!-- Cord curving down -->
-    <path d="M170 485 C170 590 300 560 300 660" fill="none" stroke="#161210" stroke-width="10"/>
-    <!-- Soft accents -->
-    <circle cx="465" cy="195" r="14" fill="#FF5400" stroke="none"/>
-    <path d="M130 165 L138 185 L158 193 L138 201 L130 221 L122 201 L102 193 L122 185 Z" fill="#FF5400" stroke-width="5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <rect width="108" height="108" fill="#161A18"/>
+  <circle cx="54" cy="54" r="36" fill="#1E2B24"/>
+  <path d="M30,57 V51 C30,37.75 40.75,27 54,27 C67.25,27 78,37.75 78,51 V57" fill="none" stroke="#D8DDD8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29,52 H34 C36.2,52 38,53.8 38,56 V68 C38,70.2 36.2,72 34,72 H29 C26.2,72 24,69.8 24,67 V57 C24,54.2 26.2,52 29,52 Z" fill="#D8DDD8"/>
+  <path d="M74,52 H79 C81.8,52 84,54.2 84,57 V67 C84,69.8 81.8,72 79,72 H74 C71.8,72 70,70.2 70,68 V56 C70,53.8 71.8,52 74,52 Z" fill="#D8DDD8"/>
+  <path d="M43,60 C46,51 50,51 54,60 C58,69 62,69 65,60" fill="none" stroke="#6FA186" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

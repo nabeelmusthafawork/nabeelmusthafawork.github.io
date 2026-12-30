@@ -1,5 +1,4 @@
 const GITHUB_USER = 'nabeelmusthafawork';
-const DEFAULT_RELEASE_REPO = `${GITHUB_USER}/${GITHUB_USER}.github.io`;
 const PLATFORM_LABELS = { android: 'Android', windows: 'Windows', linux: 'Linux' };
 
 const REPO_ART = {
@@ -16,7 +15,6 @@ const state = {
   appQuery: '',
   repoQuery: '',
   detectedOS: detectOS(),
-  releaseCache: new Map(),
   lenis: null,
   heroTl: null,
 };
@@ -38,23 +36,8 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
-function formatBytes(bytes) {
-  if (!bytes || Number.isNaN(bytes)) return '';
-  const units = ['B', 'KB', 'MB', 'GB'];
-  let n = bytes, i = 0;
-  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
-  return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
-}
-
 function initials(name) {
   return (name || 'NM').replace(/[-_]+/g, ' ').split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
-}
-
-function resolveDownloadUrl(app, dl) {
-  if (dl.url) return dl.url;
-  const repo = app.releaseRepo || DEFAULT_RELEASE_REPO;
-  if (!app.tag || !dl.file) return `https://github.com/${repo}/releases`;
-  return `https://github.com/${repo}/releases/download/${encodeURIComponent(app.tag)}/${encodeURIComponent(dl.file)}`;
 }
 
 /* Helper: wrap element children into masked spans when SplitText is absent */
@@ -95,10 +78,405 @@ function splitChars(el) {
 }
 
 /* =========================
-   1. RENDER APPS, REPOS & CONTEXTUAL REEL
+   REUSABLE CURVED ARC CAROUSEL CONTROLLER
    ========================= */
+function createArcController({ viewport, prevBtn, nextBtn, counterEl, cardSelector, isRepo = false, onActivate }) {
+  let cards = [];
+  let index = 0;       // continuous float index for smooth drag & lerp
+  let targetIndex = 0; // snapped integer target
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartIdx = 0;
+  let movedPx = 0;
+  let rafId = null;
+
+  const clampIdx = (v) => {
+    if (!cards.length) return 0;
+    return Math.max(0, Math.min(cards.length - 1, v));
+  };
+
+  function updateCounter() {
+    if (!counterEl) return;
+    if (!cards.length) { counterEl.textContent = '00 / 00'; return; }
+    const cur = String(Math.round(clampIdx(targetIndex)) + 1).padStart(2, '0');
+    const tot = String(cards.length).padStart(2, '0');
+    counterEl.textContent = `${cur} / ${tot}`;
+  }
+
+  function layout() {
+    const mobile = window.innerWidth < 768;
+    const spacingX = isRepo ? (mobile ? 280 : 395) : (mobile ? 265 : 355);
+    const arcDrop = isRepo ? (mobile ? 32 : 42) : (mobile ? 38 : 52);
+    const rotStep = isRepo ? 7.5 : 8.5;
+
+    cards.forEach((card, i) => {
+      const offset = i - index;
+      const absOff = Math.abs(offset);
+      const x = offset * spacingX;
+      // Convex circular arc drop + tilt
+      const y = absOff * absOff * arcDrop;
+      const rot = offset * rotStep;
+      const scale = Math.max(0.76, 1.03 - absOff * 0.11);
+      const opacity = absOff > 2.8 ? 0 : Math.max(0.28, 1 - absOff * 0.24);
+      const zIndex = Math.round(100 - absOff * 10);
+
+      card.style.zIndex = String(zIndex);
+      card.style.opacity = String(opacity);
+      card.style.pointerEvents = absOff > 2.4 ? 'none' : 'auto';
+      card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
+      card.classList.toggle('is-active', absOff < 0.35);
+    });
+  }
+
+  function tick() {
+    if (!dragging) {
+      index += (targetIndex - index) * 0.14;
+      if (Math.abs(targetIndex - index) < 0.001) {
+        index = targetIndex;
+      }
+    }
+    layout();
+    if (!dragging && index === targetIndex) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function kick() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function goTo(i) {
+    targetIndex = clampIdx(i);
+    updateCounter();
+    kick();
+  }
+
+  function refresh() {
+    cards = [...viewport.querySelectorAll(cardSelector)];
+    index = Math.min(index, Math.max(0, cards.length - 1));
+    targetIndex = Math.min(targetIndex, Math.max(0, cards.length - 1));
+    // Start nicely centered when multiple cards exist
+    if (cards.length >= 3 && index === 0 && !viewport.dataset.arcInited) {
+      index = 1;
+      targetIndex = 1;
+      viewport.dataset.arcInited = '1';
+    }
+    updateCounter();
+    layout();
+    kick();
+  }
+
+  function resetToStart() {
+    cards = [...viewport.querySelectorAll(cardSelector)];
+    const startIdx = cards.length >= 3 ? 1 : 0;
+    index = startIdx;
+    targetIndex = startIdx;
+    updateCounter();
+    layout();
+    kick();
+  }
+
+  // Pointer drag / touch swipe
+  viewport.addEventListener('pointerdown', (e) => {
+    if (!cards.length) return;
+    dragging = true;
+    movedPx = 0;
+    dragStartX = e.clientX;
+    dragStartIdx = index;
+    viewport.classList.add('is-dragging');
+    kick();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    movedPx = Math.max(movedPx, Math.abs(dx));
+    const unit = window.innerWidth < 768 ? 250 : 340;
+    const raw = dragStartIdx - dx / unit;
+    // Gentle rubber-band overscroll at ends
+    if (raw < 0) index = raw * 0.25;
+    else if (raw > cards.length - 1) index = cards.length - 1 + (raw - (cards.length - 1)) * 0.25;
+    else index = raw;
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    goTo(Math.round(index));
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // Horizontal wheel/trackpad gesture support
+  viewport.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 6) {
+      e.preventDefault();
+      targetIndex = clampIdx(targetIndex + (e.deltaX > 0 ? 1 : -1));
+      updateCounter();
+      kick();
+    }
+  }, { passive: false });
+
+  // Card click: side card swings to center; center card follows link or calls onActivate
+  viewport.addEventListener('click', (e) => {
+    if (movedPx > 8) { e.preventDefault(); return; }
+    const card = e.target.closest(cardSelector);
+    if (!card) return;
+    const i = cards.indexOf(card);
+    if (i < 0) return;
+    if (Math.round(targetIndex) !== i) {
+      e.preventDefault();
+      goTo(i);
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    if (onActivate) {
+      e.preventDefault();
+      onActivate(card);
+    }
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goTo(targetIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goTo(targetIndex + 1));
+  window.addEventListener('resize', layout);
+
+  return { refresh, resetToStart, goTo };
+}
+
+const PLAIN_REPO_COPY = {
+  visionmodelreplacer: {
+    title: 'Vision Model Replacer',
+    desc: 'Lets an AI model with no vision capability see, control, and interact with your desktop or laptop screen. It turns screenshots into plain readable text with exact positions, then performs real clicks and typing locally on your computer without needing a GPU or cloud service.',
+    img: 'assets/showcase-vision.jpg',
+  },
+  'flagvault-machines': {
+    title: 'Practice Lab Machines',
+    desc: 'Stores ready-to-download practice security lab machines split into easy download parts so you can grab them directly without waiting on slow mirrors or bloated installers.',
+    img: 'assets/showcase-tools.jpg',
+  },
+  'veridian-wasteline-ctf': {
+    title: 'Veridian Security Lab',
+    desc: 'A self-contained two-layer security puzzle lab you import once into VirtualBox. It packs a second hidden machine inside the first, four flags to capture, and a plain step-by-step walkthrough PDF.',
+    img: 'assets/showcase-vault.jpg',
+  },
+  filesync: {
+    title: 'File Sync',
+    desc: 'A shared folder that automatically stays in sync across all your devices on the same Wi-Fi. It finds your other devices by itself, watches for changes, and gives you a simple live page to see what synced.',
+    img: 'assets/showcase-filesync.jpg',
+  },
+};
+
+/* =========================
+   WEAR OS ROTARY 3-ITEM DIAL CONTROLLER
+   ========================= */
+function createDialController({ viewport, ticksEl, onActivate }) {
+  let items = [];
+  let ticks = [];
+  let index = 0;
+  let targetIndex = 0;
+  let dragging = false;
+  let startY = 0;
+  let startIdx = 0;
+  let moved = 0;
+  let rafId = null;
+
+  const clamp = (v) => (!items.length ? 0 : Math.max(0, Math.min(items.length - 1, v)));
+
+  function updateTicks() {
+    if (!ticksEl) return;
+    const active = Math.round(clamp(targetIndex));
+    ticks.forEach((t, i) => {
+      const isAct = i === active;
+      t.classList.toggle('active', isAct);
+      t.setAttribute('aria-selected', String(isAct));
+    });
+  }
+
+  function renderTicks() {
+    if (!ticksEl) return;
+    ticksEl.innerHTML = items
+      .map((_, i) => `<button type="button" class="dial-tick" role="tab" aria-label="Show item ${i + 1}" data-tick="${i}"></button>`)
+      .join('');
+    ticks = [...ticksEl.querySelectorAll('.dial-tick')];
+    ticks.forEach((t) => {
+      t.addEventListener('click', () => goTo(Number(t.dataset.tick)));
+    });
+    updateTicks();
+  }
+
+  function layout() {
+    const mobile = window.innerWidth < 768;
+    const stepY = mobile ? 162 : 242;
+    const bulgeX = mobile ? 14 : 36;
+
+    items.forEach((el, i) => {
+      const offset = i - index;
+      const abs = Math.abs(offset);
+      // Right-side focus point: active item pulls furthest LEFT; neighbors tuck RIGHT toward focus point!
+      const x = -bulgeX * Math.max(0, 1 - abs * abs * 0.9);
+      const y = offset * stepY;
+      const scale = Math.max(0.8, 1 - abs * 0.14);
+      // Exactly 3 visible at a time (offset -1, 0, +1)
+      let opacity = 0;
+      if (abs <= 1) opacity = 1 - abs * 0.48;
+      else if (abs < 1.65) opacity = Math.max(0, (1.65 - abs) / 0.65 * 0.52);
+
+      el.style.zIndex = String(Math.round(50 - abs * 10));
+      el.style.opacity = String(opacity);
+      el.style.pointerEvents = abs < 1.35 ? 'auto' : 'none';
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      el.classList.toggle('is-active', abs < 0.35);
+    });
+  }
+
+  function tick() {
+    if (!dragging) {
+      index += (targetIndex - index) * 0.16;
+      if (Math.abs(targetIndex - index) < 0.001) index = targetIndex;
+    }
+    layout();
+    if (!dragging && index === targetIndex) { rafId = null; return; }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function kick() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function goTo(i) {
+    targetIndex = clamp(i);
+    updateTicks();
+    kick();
+  }
+
+  function reset() {
+    items = [...viewport.querySelectorAll('.dial-item')];
+    const start = items.length >= 3 ? 1 : 0;
+    index = start;
+    targetIndex = start;
+    renderTicks();
+    layout();
+    kick();
+  }
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (!items.length) return;
+    dragging = true;
+    moved = 0;
+    startY = e.clientY;
+    startIdx = index;
+    viewport.classList.add('is-dragging');
+    kick();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dy = e.clientY - startY;
+    moved = Math.max(moved, Math.abs(dy));
+    const raw = startIdx - dy / 86;
+    if (raw < 0) index = raw * 0.25;
+    else if (raw > items.length - 1) index = items.length - 1 + (raw - (items.length - 1)) * 0.25;
+    else index = raw;
+  });
+
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    goTo(Math.round(index));
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+
+  // Wheel rotates the dial unless already at edge (lets page scroll smoothly past!)
+  viewport.addEventListener('wheel', (e) => {
+    if (!items.length) return;
+    const dir = e.deltaY > 0 ? 1 : -1;
+    const next = clamp(targetIndex + dir);
+    if (next !== targetIndex) {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(next);
+    }
+  }, { passive: false });
+
+  viewport.addEventListener('click', (e) => {
+    if (moved > 8) { e.preventDefault(); return; }
+    const el = e.target.closest('.dial-item');
+    if (!el) return;
+    const i = items.indexOf(el);
+    if (i < 0) return;
+    if (Math.round(targetIndex) !== i) {
+      e.preventDefault();
+      goTo(i);
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    if (onActivate) {
+      e.preventDefault();
+      onActivate(el);
+    }
+  });
+
+  window.addEventListener('resize', layout);
+
+  return { reset, goTo };
+}
+
+let featuredArc = null;
+let appsDial = null;
+let reposDial = null;
+
+/* =========================
+   1. RENDER FEATURED ARC + PLAIN-ENGLISH WATCH LISTINGS
+   ========================= */
+function renderFeatured() {
+  const grid = document.getElementById('featured-grid');
+  if (!grid) return;
+
+  if (!state.apps.length) {
+    grid.innerHTML = `<div class="arc-empty">Featured picks coming soon.</div>`;
+    if (featuredArc) featuredArc.resetToStart();
+    return;
+  }
+
+  grid.innerHTML = state.apps
+    .map((app) => {
+      return `
+        <a class="arc-card" href="app.html?id=${encodeURIComponent(app.slug)}" data-app-slug="${escapeHtml(app.slug)}" draggable="false" aria-label="View ${escapeHtml(app.name)}">
+          <article class="project-card">
+            <div class="project-art">
+              <img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)}" draggable="false" />
+              <span class="project-badge-top">${escapeHtml(app.category || 'Featured')}</span>
+            </div>
+            <div class="project-detail">
+              <div class="project-meta-left">
+                <div class="project-icon" aria-hidden="true">${escapeHtml(initials(app.name))}</div>
+                <div style="min-width:0">
+                  <h3 class="project-name">${escapeHtml(app.name)}</h3>
+                  <p class="project-summary">${escapeHtml(app.summary || '')}</p>
+                </div>
+              </div>
+              <div class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12L12 4M6 4h6v6" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        </a>
+      `;
+    })
+    .join('');
+
+  if (featuredArc) featuredArc.resetToStart();
+}
+
 function renderApps() {
-  const grid = document.getElementById('apps-grid');
+  const list = document.getElementById('apps-list');
   document.getElementById('apps-count').textContent = String(state.apps.length).padStart(2, '0');
   const q = state.appQuery.trim().toLowerCase();
 
@@ -111,212 +489,71 @@ function renderApps() {
 
   if (filtered.length === 0) {
     const label = state.platform === 'all' ? 'apps' : `${PLATFORM_LABELS[state.platform] || state.platform} apps`;
-    grid.innerHTML = `<div class="projects-empty">First ${escapeHtml(label)} coming soon.</div>`;
+    list.innerHTML = `<div class="watch-empty">No ${escapeHtml(label)} yet.</div>`;
     return;
   }
 
-  grid.innerHTML = filtered
-    .map((app) => {
-      const platforms = [...new Set((app.downloads || []).map((d) => d.platform))];
-      const cat = [platforms.map((p) => PLATFORM_LABELS[p] || p).join(' · '), app.category].filter(Boolean).join(' · ');
-      const badge = app.version ? `APK · ${app.version}` : 'APP';
-      return `
-        <div class="project-card-clip">
-          <article class="project-card" data-app-slug="${escapeHtml(app.slug)}" tabindex="0" role="button" aria-label="Download ${escapeHtml(app.name)}">
-            <div class="project-art">
-              <img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)} cover" loading="lazy" />
-              <span class="project-badge-top">${escapeHtml(badge)}</span>
-            </div>
-            <div class="project-detail">
-              <div class="project-meta-left">
-                <div class="project-icon" aria-hidden="true">${escapeHtml(initials(app.name))}</div>
-                <div style="min-width:0">
-                  <h3 class="project-name">${escapeHtml(app.name)}</h3>
-                  <p class="project-cat">${escapeHtml(cat)}</p>
-                  <p class="project-summary">${escapeHtml(app.summary || '')}</p>
-                </div>
-              </div>
-              <div class="project-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 12L12 4M6 4h6v6" />
-                </svg>
-              </div>
-            </div>
-          </article>
+  list.innerHTML = filtered
+    .map(
+      (app) => `
+      <a class="dial-item" href="app.html?id=${encodeURIComponent(app.slug)}" data-app-slug="${escapeHtml(app.slug)}" draggable="false" aria-label="View ${escapeHtml(app.name)}">
+        <div class="dial-thumb"><img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)}" draggable="false" /></div>
+        <div class="dial-copy">
+          <h3 class="dial-title">${escapeHtml(app.name)}</h3>
+          <p class="dial-desc">${escapeHtml(app.description || app.summary || '')}</p>
         </div>
-      `;
-    })
+        <div class="dial-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12L12 4M6 4h6v6" />
+          </svg>
+        </div>
+      </a>`
+    )
     .join('');
-
-  initProjectCardAnimations();
+  if (appsDial) appsDial.reset();
 }
 
 function renderRepos() {
-  const grid = document.getElementById('repos-grid');
+  const list = document.getElementById('repos-list');
   document.getElementById('repos-count').textContent = String(state.repos.length).padStart(2, '0');
   const q = state.repoQuery.trim().toLowerCase();
 
   const filtered = state.repos.filter((repo) => {
-    if (!q) return true;
-    const hay = `${repo.name} ${repo.description || ''} ${repo.language || ''}`.toLowerCase();
-    return hay.includes(q);
+    const plain = PLAIN_REPO_COPY[repo.name];
+    const hay = `${plain?.title || repo.name} ${plain?.desc || repo.description || ''}`.toLowerCase();
+    return !q || hay.includes(q);
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="projects-empty">No matching repositories.</div>`;
+    list.innerHTML = `<div class="watch-empty">No matching projects.</div>`;
     return;
   }
 
-  grid.innerHTML = filtered
+  list.innerHTML = filtered
     .map((repo) => {
-      const art = REPO_ART[repo.name];
-      const thumb = art?.img
-        ? `<img src="${escapeHtml(art.img)}" alt="${escapeHtml(repo.name)}" loading="lazy" />`
-        : escapeHtml(initials(repo.name));
-      const updated = new Date(repo.pushed_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-      const tags = [repo.language || art?.tag || 'Repo', `Updated ${updated}`];
-      if (repo.stargazers_count > 0) tags.push(`★ ${repo.stargazers_count}`);
+      const plain = PLAIN_REPO_COPY[repo.name];
+      const title = plain?.title || repo.name.replace(/[-_]+/g, ' ');
+      const desc = plain?.desc || repo.description || 'A public project shared on GitHub.';
+      const img = plain?.img || REPO_ART[repo.name]?.img || 'assets/showcase-tools.jpg';
       return `
-        <a class="repo-card" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener">
-          <div class="repo-thumb">${thumb}</div>
-          <div class="repo-info">
-            <h3 class="repo-name">${escapeHtml(repo.name)}</h3>
-            <p class="repo-desc">${escapeHtml(repo.description || 'Public GitHub repository by Nabeel Musthafa.')}</p>
-            <div class="repo-tags">${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('<span>·</span>')}</div>
+        <a class="dial-item" href="project.html?repo=${encodeURIComponent(repo.name)}" data-repo-name="${escapeHtml(repo.name)}" draggable="false" aria-label="View ${escapeHtml(title)}">
+          <div class="dial-thumb"><img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" draggable="false" /></div>
+          <div class="dial-copy">
+            <h3 class="dial-title">${escapeHtml(title)}</h3>
+            <p class="dial-desc">${escapeHtml(desc)}</p>
           </div>
-          <div class="project-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="dial-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 12L12 4M6 4h6v6" />
             </svg>
           </div>
-        </a>
-      `;
+        </a>`;
     })
     .join('');
-
-  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
-    window.gsap.from('#repos-grid .repo-card', {
-      y: 28,
-      opacity: 0,
-      scale: 0.96,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: 'back.out(1.7)',
-      clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: '#repos-grid', start: 'top 85%', once: true },
-    });
-  }
+  if (reposDial) reposDial.reset();
 }
 
-function renderContextualReel() {
-  const track = document.getElementById('showcase-track');
-  if (!track) return;
-
-  const items = [
-    ...state.apps.map((a) => ({
-      kind: 'app',
-      key: a.slug,
-      title: a.name,
-      tag: `APK · ${a.category || 'App'}`,
-      img: a.cover || 'assets/app-ember.svg',
-    })),
-    ...state.repos.map((r) => ({
-      kind: 'repo',
-      key: r.html_url,
-      title: r.name,
-      tag: r.language || REPO_ART[r.name]?.tag || 'Repo',
-      img: REPO_ART[r.name]?.img || 'assets/showcase-tools.jpg',
-    })),
-  ];
-
-  if (!items.length) return;
-  const html = items
-    .map(
-      (it) => `
-      <div class="reel-card" data-reel-kind="${it.kind}" data-reel-key="${escapeHtml(it.key)}" role="button" tabindex="0">
-        <div class="reel-thumb"><img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.title)}" loading="lazy" /></div>
-        <div class="reel-meta">
-          <h3 class="reel-title">${escapeHtml(it.title)}</h3>
-          <span class="reel-tag">${escapeHtml(it.tag)}</span>
-        </div>
-      </div>`
-    )
-    .join('');
-
-  // Clone 3x so wide screens never see a seam
-  track.innerHTML = html + html + html;
-  initShowcaseMarqueePhysics(track, items.length);
-}
-
-/* =========================
-   2. APP DOWNLOAD MODAL
-   ========================= */
-async function fetchReleaseMeta(repo, tag) {
-  const key = `${repo}@${tag}`;
-  if (state.releaseCache.has(key)) return state.releaseCache.get(key);
-  try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const map = new Map();
-    for (const asset of data.assets || []) {
-      map.set(asset.name, { size: asset.size, downloads: asset.download_count, url: asset.browser_download_url });
-    }
-    state.releaseCache.set(key, map);
-    return map;
-  } catch {
-    return null;
-  }
-}
-
-async function openAppModal(app) {
-  const modal = document.getElementById('app-modal');
-  document.getElementById('modal-title').textContent = app.name;
-  document.getElementById('modal-meta').textContent = [app.version, app.category].filter(Boolean).join(' · ') || 'Release';
-  document.getElementById('modal-desc').textContent = app.description || app.summary || '';
-
-  const dlWrap = document.getElementById('modal-downloads');
-  const renderRows = (assetMap) => {
-    const ordered = [...(app.downloads || [])].sort((a, b) =>
-      a.platform === state.detectedOS ? -1 : b.platform === state.detectedOS ? 1 : 0
-    );
-    dlWrap.innerHTML = ordered
-      .map((dl) => {
-        const meta = assetMap && dl.file ? assetMap.get(dl.file) : null;
-        const url = meta?.url || resolveDownloadUrl(app, dl);
-        const bits = [dl.label || dl.file || 'Direct file'];
-        if (meta?.size) bits.push(formatBytes(meta.size));
-        if (typeof meta?.downloads === 'number') bits.push(`${meta.downloads} downloads`);
-        const isYourOS = dl.platform === state.detectedOS ? ' (your OS)' : '';
-        return `
-          <div class="dl-row">
-            <div>
-              <strong>${escapeHtml((PLATFORM_LABELS[dl.platform] || dl.platform) + isYourOS)}</strong>
-              <span>${escapeHtml(bits.join(' · '))}</span>
-            </div>
-            <a class="dl-btn" href="${escapeHtml(url)}">Download</a>
-          </div>
-        `;
-      })
-      .join('');
-  };
-  renderRows(null);
-
-  const repo = app.releaseRepo || DEFAULT_RELEASE_REPO;
-  const links = [];
-  if (app.tag) {
-    const [o, n] = repo.split('/');
-    links.push(`<a href="https://github.com/${encodeURIComponent(o)}/${encodeURIComponent(n)}/releases/tag/${encodeURIComponent(app.tag)}" target="_blank" rel="noopener">Release notes ↗</a>`);
-  }
-  if (app.sourceUrl) links.push(`<a href="${escapeHtml(app.sourceUrl)}" target="_blank" rel="noopener">Source code ↗</a>`);
-  document.getElementById('modal-links').innerHTML = links.join('');
-  modal.showModal();
-
-  if (app.tag) {
-    const assetMap = await fetchReleaseMeta(repo, app.tag);
-    if (assetMap) renderRows(assetMap);
-  }
-}
+function renderContextualReel() {}
 
 /* =========================
    3. EXACT TWO26 GSAP ANIMATION MODULES
@@ -517,7 +754,7 @@ function initAboutPinned() {
       end: () => `+=${pinDist()}`,
       pin: section,
       pinSpacing: true,
-      scrub: window.innerWidth < 992 ? 0.6 : 0.8,
+      scrub: window.innerWidth < 992 ? 1.1 : 1.3,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
@@ -724,7 +961,7 @@ function initServicesPath() {
           trigger: section,
           start: 'top 78%',
           end: 'bottom 72%',
-          scrub: 0.7,
+          scrub: 1.1,
           invalidateOnRefresh: true,
         },
       });
@@ -1086,12 +1323,16 @@ function initContactOverlay() {
 function initLenis() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof window.Lenis === 'undefined') return;
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const lenis = new window.Lenis({
-    duration: isTouch ? 1.1 : 1.65,
-    wheelMultiplier: 0.9,
-    touchMultiplier: isTouch ? 1.6 : 2.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    duration: isTouch ? 1.7 : 2.35,
+    wheelMultiplier: 0.55,
+    touchMultiplier: 0.85,
+    easing: easeInOutSine,
     smoothWheel: true,
+    syncTouch: isTouch,
+    syncTouchLerp: 0.055,
   });
   state.lenis = lenis;
   if (typeof window.ScrollTrigger !== 'undefined') {
@@ -1111,7 +1352,7 @@ function initLenis() {
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -20 });
+        lenis.scrollTo(target, { offset: -20, duration: 2.2, easing: easeInOutCubic });
       }
     });
   });
@@ -1154,27 +1395,23 @@ function initUI() {
   document.getElementById('app-search').addEventListener('input', (e) => { state.appQuery = e.target.value; renderApps(); });
   document.getElementById('repo-search').addEventListener('input', (e) => { state.repoQuery = e.target.value; renderRepos(); });
 
-  document.getElementById('apps-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.project-card[data-app-slug]');
-    if (!card) return;
-    const app = state.apps.find((a) => a.slug === card.dataset.appSlug);
-    if (app) openAppModal(app);
+  featuredArc = createArcController({
+    viewport: document.getElementById('featured-grid'),
+    prevBtn: document.getElementById('featured-prev'),
+    nextBtn: document.getElementById('featured-next'),
+    counterEl: document.getElementById('featured-counter'),
+    cardSelector: '.arc-card',
   });
 
-  document.getElementById('showcase-track').addEventListener('click', (e) => {
-    const rc = e.target.closest('.reel-card');
-    if (!rc) return;
-    if (rc.dataset.reelKind === 'app') {
-      const app = state.apps.find((a) => a.slug === rc.dataset.reelKey);
-      if (app) openAppModal(app);
-    } else {
-      window.open(rc.dataset.reelKey, '_blank', 'noopener');
-    }
+  appsDial = createDialController({
+    viewport: document.getElementById('apps-list'),
+    ticksEl: document.getElementById('apps-ticks'),
   });
 
-  const modal = document.getElementById('app-modal');
-  document.getElementById('modal-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  reposDial = createDialController({
+    viewport: document.getElementById('repos-list'),
+    ticksEl: document.getElementById('repos-ticks'),
+  });
 }
 
 async function loadData() {
@@ -1192,9 +1429,9 @@ async function loadData() {
       state.repos = all.filter((r) => !r.fork && r.name !== `${GITHUB_USER}.github.io`);
     }
   } catch { /* graceful fallback */ }
+  renderFeatured();
   renderApps();
   renderRepos();
-  renderContextualReel();
 }
 
 window.addEventListener('load', () => {
