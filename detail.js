@@ -197,6 +197,14 @@ async function initAppPage() {
     document.getElementById('prod-summary').textContent = app.summary || '';
     document.getElementById('prod-desc').textContent = app.description || '';
 
+    const whatsNew = Array.isArray(app.whatsNew) ? app.whatsNew.filter(Boolean) : [];
+    if (whatsNew.length) {
+      const section = document.getElementById('whats-new-section');
+      section.hidden = false;
+      document.getElementById('whats-new-date').textContent = app.whatsNewDate || 'Latest update';
+      document.getElementById('whats-new-list').innerHTML = whatsNew.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
     const platforms = [...new Set((app.downloads || []).map((d) => d.platform))];
     document.getElementById('prod-badges').innerHTML = [
       app.version ? `<span class="detail-badge">${escapeHtml(app.version)}</span>` : '',

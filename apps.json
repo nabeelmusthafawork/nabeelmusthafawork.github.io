@@ -15,6 +15,14 @@
           "file": "Ember.apk",
           "label": "Android app"
         }
+      ],
+      "whatsNewDate": "30 December 2026",
+      "whatsNew": [
+        "Search for any song right inside Ember — no account, no subscription, no premium plan needed.",
+        "Stream the song live instantly and listen right away.",
+        "Download it in one tap and keep it for offline listening in your Ember library.",
+        "Downloads stay organised in the Downloads tab, with background playback while you use other apps.",
+        "Everything else stays the same: local library, Home / Search / Library / Downloads tabs, mini-player and full player, background playback with media controls."
       ]
     },
     {
