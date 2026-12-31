@@ -601,26 +601,13 @@ function initNavbarBtns() {
   });
 }
 
-/* C. Magnetic CTA Buttons + Looping Arrow Tilt + Elastic Snap */
+/* C. Magnetic CTA Buttons (fill + arrow hover handled cleanly by CSS so buttons never fight or flip) */
 function initCTAButtons() {
   if (typeof window.gsap === 'undefined') return;
   const g = window.gsap;
   document.querySelectorAll('.cta-btn').forEach((btn) => {
-    const fill = btn.querySelector('.cta-hover-fill');
     const text = btn.querySelector('.cta-text');
-    const arrow = btn.querySelector('.cta-arrow');
-    let arrowLoop = null;
     let curX = 0, curY = 0;
-
-    btn.addEventListener('mouseenter', () => {
-      if (fill) g.to(fill, { scale: 12, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
-      if (arrow) {
-        g.set(arrow, { transformOrigin: 'center center' });
-        arrowLoop = g.timeline({ repeat: -1, repeatDelay: 0.2 })
-          .to(arrow, { rotation: -25, duration: 0.22, ease: 'power2.out' })
-          .to(arrow, { rotation: 0, duration: 0.4, ease: 'back.out(2.5)' });
-      }
-    });
 
     btn.addEventListener('mousemove', (e) => {
       const r = btn.getBoundingClientRect();
@@ -628,19 +615,16 @@ function initCTAButtons() {
       const oy = r.top - curY + r.height / 2;
       const dx = e.clientX - ox;
       const dy = e.clientY - oy;
-      curX = dx * 0.35;
-      curY = dy * 0.35;
-      g.to(btn, { x: curX, y: curY, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
-      g.to([text, arrow].filter(Boolean), { x: dx * 0.15, y: dy * 0.15, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+      curX = dx * 0.28;
+      curY = dy * 0.28;
+      g.to(btn, { x: curX, y: curY, duration: 0.28, ease: 'power2.out', overwrite: true });
+      if (text) g.to(text, { x: dx * 0.1, y: dy * 0.1, duration: 0.28, ease: 'power2.out', overwrite: true });
     });
 
     btn.addEventListener('mouseleave', () => {
-      if (arrowLoop) arrowLoop.kill();
       curX = 0; curY = 0;
-      if (arrow) g.to(arrow, { rotation: 0, duration: 0.35, ease: 'power2.out' });
-      g.to(btn, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1.1, 0.4)' });
-      g.to([text, arrow].filter(Boolean), { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1.1, 0.4)' });
-      if (fill) g.to(fill, { scale: 0, duration: 0.45, ease: 'power2.out' });
+      g.to(btn, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1.05, 0.45)', overwrite: true });
+      if (text) g.to(text, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1.05, 0.45)', overwrite: true });
     });
   });
 }

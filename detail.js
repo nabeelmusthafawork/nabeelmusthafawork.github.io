@@ -124,20 +124,29 @@ function renderMarkdown(md) {
 }
 
 function bindCtaHover(root = document) {
+  // Subtle magnetic pull only; black->orange fill and arrow rotation are unified in CSS.
   if (typeof window.gsap === 'undefined') return;
   const g = window.gsap;
   root.querySelectorAll('.cta-btn').forEach((btn) => {
     if (btn.dataset.ctaBound) return;
     btn.dataset.ctaBound = '1';
-    const fill = btn.querySelector('.cta-hover-fill');
-    const arrow = btn.querySelector('.cta-arrow');
-    btn.addEventListener('mouseenter', () => {
-      if (fill) g.to(fill, { scale: 12, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
-      if (arrow) g.to(arrow, { rotation: 35, duration: 0.35, ease: 'back.out(2)' });
+    const text = btn.querySelector('.cta-text');
+    let curX = 0, curY = 0;
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const ox = r.left - curX + r.width / 2;
+      const oy = r.top - curY + r.height / 2;
+      const dx = e.clientX - ox;
+      const dy = e.clientY - oy;
+      curX = dx * 0.28;
+      curY = dy * 0.28;
+      g.to(btn, { x: curX, y: curY, duration: 0.28, ease: 'power2.out', overwrite: true });
+      if (text) g.to(text, { x: dx * 0.1, y: dy * 0.1, duration: 0.28, ease: 'power2.out', overwrite: true });
     });
     btn.addEventListener('mouseleave', () => {
-      if (fill) g.to(fill, { scale: 0, duration: 0.4, ease: 'power2.out' });
-      if (arrow) g.to(arrow, { rotation: 0, duration: 0.4, ease: 'power2.out' });
+      curX = 0; curY = 0;
+      g.to(btn, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1.05, 0.45)', overwrite: true });
+      if (text) g.to(text, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1.05, 0.45)', overwrite: true });
     });
   });
 }
