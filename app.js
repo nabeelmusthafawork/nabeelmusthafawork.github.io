@@ -433,23 +433,29 @@ let reposDial = null;
 /* =========================
    1. RENDER FEATURED ARC + PLAIN-ENGLISH WATCH LISTINGS
    ========================= */
+const FEATURED_SLUGS = ['ember', 'cogipod', 'instaguard'];
+
 function renderFeatured() {
   const grid = document.getElementById('featured-grid');
   if (!grid) return;
 
-  if (!state.apps.length) {
+  const picked = FEATURED_SLUGS
+    .map((slug) => state.apps.find((a) => a.slug === slug))
+    .filter(Boolean);
+
+  if (!picked.length) {
     grid.innerHTML = `<div class="arc-empty">Featured picks coming soon.</div>`;
-    if (featuredArc) featuredArc.resetToStart();
     return;
   }
 
-  grid.innerHTML = state.apps
-    .map((app) => {
+  grid.innerHTML = picked
+    .map((app, i) => {
+      const posClass = i === 1 ? 'is-center' : i === 0 ? 'is-left' : 'is-right';
       return `
-        <a class="arc-card" href="app.html?id=${encodeURIComponent(app.slug)}" data-app-slug="${escapeHtml(app.slug)}" draggable="false" aria-label="View ${escapeHtml(app.name)}">
+        <a class="featured-card ${posClass}" href="app.html?id=${encodeURIComponent(app.slug)}" aria-label="View ${escapeHtml(app.name)}">
           <article class="project-card">
             <div class="project-art">
-              <img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)}" draggable="false" />
+              <img src="${escapeHtml(app.cover || 'assets/app-ember.svg')}" alt="${escapeHtml(app.name)}" draggable="false" decoding="async" />
               <span class="project-badge-top">${escapeHtml(app.category || 'Featured')}</span>
             </div>
             <div class="project-detail">
@@ -471,8 +477,6 @@ function renderFeatured() {
       `;
     })
     .join('');
-
-  if (featuredArc) featuredArc.resetToStart();
 }
 
 function renderApps() {
@@ -1365,14 +1369,6 @@ function initUI() {
 
   document.getElementById('app-search').addEventListener('input', (e) => { state.appQuery = e.target.value; renderApps(); });
   document.getElementById('repo-search').addEventListener('input', (e) => { state.repoQuery = e.target.value; renderRepos(); });
-
-  featuredArc = createArcController({
-    viewport: document.getElementById('featured-grid'),
-    prevBtn: document.getElementById('featured-prev'),
-    nextBtn: document.getElementById('featured-next'),
-    counterEl: document.getElementById('featured-counter'),
-    cardSelector: '.arc-card',
-  });
 
   appsDial = createDialController({
     viewport: document.getElementById('apps-list'),

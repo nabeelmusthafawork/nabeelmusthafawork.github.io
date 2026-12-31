@@ -828,6 +828,89 @@ html.is-loading .header {
   margin: 0 auto;
 }
 
+/* Static 3-app Featured showcase (Ember · Cogipod · InstaGuard) */
+.featured-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 330px));
+  justify-content: center;
+  align-items: start;
+  gap: 32px;
+  padding: 36px 0 24px;
+}
+
+.featured-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-card .project-card {
+  background: var(--brand-white);
+  border: 1.5px solid rgba(22, 18, 16, 0.12);
+  border-radius: 24px;
+  padding: 14px 14px 18px;
+  gap: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featured-card .project-art {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+}
+
+.featured-card .project-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featured-card.is-left {
+  transform: translateY(28px) rotate(-5.5deg);
+}
+
+.featured-card.is-center {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.05);
+}
+
+.featured-card.is-center .project-card {
+  border-color: var(--brand-primary);
+  box-shadow: 0 18px 36px rgba(22, 18, 16, 0.08);
+}
+
+.featured-card.is-right {
+  transform: translateY(28px) rotate(5.5deg);
+}
+
+.featured-card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.04);
+  z-index: 5;
+}
+
+.featured-card:hover .project-card {
+  border-color: var(--brand-primary);
+  box-shadow: 0 18px 36px rgba(22, 18, 16, 0.1);
+}
+
+@media (max-width: 900px) {
+  .featured-trio {
+    grid-template-columns: minmax(0, 340px);
+    gap: 24px;
+    padding: 20px 0;
+  }
+  .featured-card.is-left,
+  .featured-card.is-center,
+  .featured-card.is-right {
+    transform: none;
+  }
+  .featured-card.is-center {
+    order: -1;
+  }
+}
+
 .watch-empty {
   height: 100%;
   display: grid;

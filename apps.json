@@ -108,6 +108,31 @@
           "label": "Android app"
         }
       ]
+    },
+    {
+      "slug": "medlog",
+      "name": "MedLog",
+      "version": "v1.0.0",
+      "category": "Health",
+      "tag": "medlog-v1.0.0",
+      "cover": "assets/app-medlog.svg",
+      "summary": "A private offline medical logbook for your phone. Keep hospital visits, prescriptions, and meds ready to show a doctor in seconds.",
+      "description": "A private, offline-first personal medical logbook for Android. Everything stays strictly on your phone—no cloud sync, no account needed. Track hospital visits on a calendar, snap photos of prescriptions and lab reports with built-in offline text reading, manage active and past medicines, and open a clean Doctor View with allergies, blood group, and one-tap PDF export.",
+      "downloads": [
+        {
+          "platform": "android",
+          "file": "MedLog.apk",
+          "label": "Android app (.apk)"
+        }
+      ],
+      "whatsNewDate": "31 December 2026",
+      "whatsNew": [
+        "Calendar logbook with visit dots and full-text search across hospitals, doctors, diagnoses, medicines, and scanned text.",
+        "Camera and gallery attachments with pinch-to-zoom viewing and built-in offline English text reading.",
+        "Active and past medicines tracker linked directly to your hospital visits.",
+        "Doctor View handover card with allergy alert banner, blood group, chronic conditions, and printable A4 PDF export.",
+        "Optional fingerprint or screen-lock protection plus on-device local AI model manager."
+      ]
     }
   ]
 }
