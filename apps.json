@@ -3,27 +3,42 @@
     {
       "slug": "ember",
       "name": "Ember",
-      "version": "v1.0.1",
+      "version": "v1.0.2",
       "category": "Music",
-      "tag": "ember-v1.0.1",
+      "tag": "ember-v1.0.2",
       "cover": "assets/app-ember.svg?v=2",
-      "summary": "A simple music player for your phone. Play songs you already have, or search, listen, and save new ones offline.",
-      "description": "A clean black, white, and orange music player for Android. Import songs already on your phone or search, stream, and download new tracks into one offline-friendly library—with background playback controls and a simple mini-player.",
+      "summary": "A simple music player for Android & Linux. Play local songs, or search, stream, and save new ones offline.",
+      "description": "A clean black, white, and orange music player for Android and Linux (Windows coming soon). Import songs already on your device or search, stream, and download new tracks into one offline-friendly library—with cached cover art, background playback and downloads, and a unified Downloads queue.",
       "downloads": [
         {
           "platform": "android",
           "file": "Ember.apk",
-          "label": "Android app"
+          "label": "Android app (.apk)"
+        },
+        {
+          "platform": "linux",
+          "file": "ember_1.0.2_amd64.deb",
+          "label": "Debian / Ubuntu (.deb)"
+        },
+        {
+          "platform": "linux",
+          "file": "ember-linux-x64.tar.gz",
+          "label": "Portable archive (.tar.gz)"
+        },
+        {
+          "platform": "windows",
+          "pending": true,
+          "label": "Coming soon — no Windows .exe built yet"
         }
       ],
-      "whatsNewDate": "30 December 2026",
+      "whatsNewDate": "31 December 2026",
       "whatsNew": [
-        "Fix: songs downloaded in Ember (via search or a link) now show their cover image in your library listings. Previously downloaded songs get their artwork filled in automatically the next time you open Ember.",
-        "Search for any song right inside Ember — no account, no subscription, no premium plan needed.",
-        "Stream the song live instantly and listen right away.",
-        "Download it in one tap and keep it for offline listening in your Ember library.",
-        "Downloads stay organised in the Downloads tab, with background playback while you use other apps.",
-        "Everything else stays the same: local library, Home / Search / Library / Downloads tabs, mini-player and full player, background playback with media controls."
+        "Linux builds added: Debian/Ubuntu (.deb), portable x64 (.tar.gz), and Arch/AUR PKGBUILD in the release.",
+        "Album artwork on downloaded songs now downloads and caches locally (400×400) for offline display on both Android and Linux.",
+        "Full song deletion removes the audio file from Ember's managed folder and immediately resets the Download button while keeping History intact.",
+        "Faster, more reliable Linux downloads using yt-dlp with --no-js-runtimes and format fallback.",
+        "Playback history fix so Previous (<) returns to the actual last song played.",
+        "Unified Downloads queue with live progress, retry, cancel all, persistent history, and background downloads/playback on Android."
       ]
     },
     {

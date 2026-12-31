@@ -217,6 +217,16 @@ async function initAppPage() {
       const ordered = [...(app.downloads || [])].sort((a, b) => (a.platform === os ? -1 : b.platform === os ? 1 : 0));
       dlWrap.innerHTML = ordered
         .map((dl) => {
+          if (dl.pending) {
+            return `
+              <div class="product-dl-row is-pending">
+                <div>
+                  <strong>${escapeHtml((PLATFORM_LABELS[dl.platform] || dl.platform) + (dl.platform === os ? ' · Your device' : ''))}</strong>
+                  <span>${escapeHtml(dl.label || 'Coming soon')}</span>
+                </div>
+                <span class="detail-pending-pill">Coming soon</span>
+              </div>`;
+          }
           const meta = assetMap && dl.file ? assetMap.get(dl.file) : null;
           const url = meta?.url || resolveDownloadUrl(app, dl);
           const bits = [dl.label || dl.file || 'Direct download'];
